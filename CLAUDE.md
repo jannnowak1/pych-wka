@@ -20,6 +20,9 @@ Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodz
 - Burty: dwie dolne deski na zakładkę, trzecia („obszewka”) szersza, do czoła. Wszystkie mają się gładko schodzić z dziobnicą.
 - Silnik: dwusuw 8 KM, ok. 19 km/h z prądem i 12-13 pod prąd, rusza szybko (10 km/h w ok. 3 s). Bieg na dużym gazie ścina klin. Na czapie napis „Kłudzie”, bez znaku firmowego producenta.
 
+## Zderzenia
+Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy styk z obrysem kadłuba i impuls w punkcie uderzenia (odbicie, obrót, tarcie), `propRock()` sprawdza śrubę. Energia po uderzeniu nie może rosnąć.
+
 ## Telefon
 `COARSE` (dotyk) wczytuje `dane/tel.json` (bez pełnej łodzi), liczy odbicie co drugą klatkę i ma własną drabinkę jakości `QT`. Po zmianie w `dane/lodz.json` zrób na nowo `tel.json`: to ten sam plik bez części `boat`. Teksty z nazwami klawiszy przechodzą przez `kt()`.
 

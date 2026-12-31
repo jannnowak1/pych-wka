@@ -35,6 +35,9 @@ Na telefonie gra włącza lżejszy obraz i sterowanie dotykiem: strzałki pod le
 
 „Grafika” w menu przełącza jakość; tryb auto sam ją obniża, gdy gra zwalnia.
 
+## Gdy chodzi wolno
+W menu na dole widać liczbę klatek i nazwę karty. Jeśli to karta zintegrowana albo jej brak, włącz w przeglądarce przyspieszenie sprzętowe i ustaw dla niej w Windows „Wysoka wydajność”. Pomaga też „Lekka grafika”.
+
 ## Uruchomienie u siebie
 Gra wczytuje pliki obok siebie, więc potrzebuje prostego serwera:
 ```
