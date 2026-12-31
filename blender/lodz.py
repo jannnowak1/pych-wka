@@ -124,8 +124,6 @@ E3 = lambda a, b, c: Matrix.Rotation(a, 3, 'X') @ Matrix.Rotation(b, 3, 'Y') @ M
 link((0, Y + .085, -3.5), .036, .008, E3(0, 1.57, 0)); link((0, Y + .035, -3.5), .024, .007, E3(0, 0, 0))
 for i in range(64):
     a = random.random() * math.tau; q = random.random() ** .6; zc = -2.98 + math.sin(a) * .2 * q; w, y, W, Y = sec(zc / 3.5); link((math.cos(a) * min(.17, w * .8) * q, y + .012 + .055 * (1 - q) * random.random(), zc), .019, .0045, E3(random.uniform(-.9, .9), random.uniform(-.9, .9), random.random() * 6))
-# czerpak z drewna
-for s, (a, b, c, d) in enumerate(((-.3, -.12, .13, .15), (-.3, -.285, .13, .23), (-.135, -.12, .13, .23))): strip('czerpak', [[(a, c, z), (b, c, z), (b, d, z), (a, d, z)] for z in np.linspace(-.62, -.34, 4)], gx, ASH)
 # ---------- wiosło pychowe: x szerokość pióra, y długość ----------
 P = 3.7
 def ell(y, a, b, n=16): return [(math.cos(q / n * math.tau) * a, y, math.sin(q / n * math.tau) * b) for q in range(n)]

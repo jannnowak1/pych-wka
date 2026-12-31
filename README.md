@@ -9,7 +9,7 @@ Symulator pływania pychówką po Wiśle, w przeglądarce. Stoisz na rufie i odp
 | --- | --- |
 | Spacja lub W | przytrzymaj: pych. Puść, gdy pasek jest na żółtym polu |
 | A, D | zaparcie wiosła za tył burty: skręt. Puść na żółtym polu i powtórz |
-| S + pych | odepchnięcie w tył |
+| S | przytrzymaj: odepchnięcie w tył |
 | Mysz | przeciągnij, żeby się rozejrzeć |
 
 ### Silnik
@@ -28,7 +28,10 @@ Na pawęży wisi stary dwusuw 8 KM. **M** przełącza wiosło i silnik.
 | I | instrukcja: budowa, odpalanie, jazda, objawy, naprawy |
 | Esc | przerwa, powrót albo od nowa |
 
-W menu „Silnik: zlecenia” czeka sześć zadań naprawczych i trzy poziomy: **Nauka** prowadzi krok po kroku, **Pomocnik** podpowiada na żądanie, **Majster** zostawia cię z instrukcją. W regatach jest tylko wiosło.
+W menu „Silnik: zlecenia” czeka sześć zadań z silnikiem, cztery z żaglem i trzy poziomy: **Nauka** prowadzi krok po kroku, **Pomocnik** podpowiada na żądanie, **Majster** zostawia cię z instrukcją. W regatach jest tylko wiosło.
+
+### Żagiel
+**Z** stawia i zwija żagiel rozprzowy z fokiem. **S** wybiera szot, **W** luzuje, **A** i **D** to wiosło jako ster, **spacja** podwiosłowuje, **B** wylewa wodę wylewką. Zwiniesz tylko łopoczący żagiel. Kierunek wiatru i porę dnia ustawiasz w menu.
 
 ## Telefon
 Na telefonie gra włącza lżejszy obraz i sterowanie dotykiem: strzałki pod lewym kciukiem, pych, linka i suwak gazu pod prawym. Najwygodniej w poziomie. Android przechodzi na pełny ekran sam. Na iPhonie otwórz link w Safari i wybierz Udostępnij, potem „Do ekranu początkowego”.

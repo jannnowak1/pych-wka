@@ -5,7 +5,7 @@ Hobbystyczna gra przeglądarkowa 3D (Three.js, bez kroku budowania). Język gry 
 ## Zasady
 1. **Zdjęcia i Street View tylko do podglądu.** Nie wkładamy do repo zdjęć, kadrów z filmów ani tekstur z Google. Wyjątek: zdjęcia, które Jan sam da na tekstury.
 2. **Realia mają znaczenie.** Technika pychu, „na ruma”, zaparcie o tył burty, budowa łodzi i nurt mają się zgadzać z tym, co mówi Jan. Zna to miejsce i te łodzie.
-3. **Wydajność.** Gra ma działać też na słabszym sprzęcie. Przed zmianą i po niej uruchom `node testy/wydajnosc.mjs`. Punkt odniesienia przy jakości „wysoka”: ok. 0,7-0,9 mln trójkątów i 220-270 rysowań na klatkę.
+3. **Wydajność.** Gra ma działać też na słabszym sprzęcie. Przed zmianą i po niej uruchom `node testy/wydajnosc.mjs`. Punkt odniesienia przy jakości „wysoka”: ok. 0,8-1,1 mln trójkątów i 240-370 rysowań na klatkę.
 4. **Po zmianie fizyki lub rzeki** uruchom `node testy/bot.mjs`. Bot ma dopłynąć na każdym układzie dna.
 5. **Commity** małe, po polsku: `fizyka: ...`, `grafika: ...`, `rzeka: ...`.
 
@@ -26,6 +26,12 @@ Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy 
 ## Płycizna na silniku
 `sd` w `motor()` mówi, jak głęboko śruba siedzi w piachu (od 60 cm). Silnik podskakuje (`MO.tilt`), obroty skaczą, duży gaz zużywa klin (`MO.wear`), lekki gaz (10-45%) wypłukuje rowek (`G.wash`) i pozwala się wygrzebać.
 
+## Żagiel
+`sail()` liczy wiatr pozorny (wiatr minus prędkość łodzi nad dnem), nośność i opór grota i foka, przechył i dryf. Opór boczny jest pod żaglem o połowę mniejszy, bo dno jest płaskie: na wiatr wychodzi się tylko z pomocą nurtu. Tak ma zostać. Takielunek według zdjęć Jana: grot szerszy u góry, przywiązany linką do masztu, rozprza od dołu masztu do rogu, fok do dziobu. Test: `testy/zagiel.mjs`.
+
+## Pora dnia
+`PD` i `daytime()`; po zmianie słońca trzeba wywołać `bakeShadow()`.
+
 ## Telefon
 `COARSE` (dotyk) wczytuje `dane/tel.json` (bez pełnej łodzi), liczy odbicie co drugą klatkę i ma własną drabinkę jakości `QT`. Po zmianie w `dane/lodz.json` zrób na nowo `tel.json`: to ten sam plik bez części `boat`. Teksty z nazwami klawiszy przechodzą przez `kt()`.
 
@@ -36,6 +42,6 @@ Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy 
 `python blender/lodz.py pelny` (pip install bpy pillow, kilka minut), potem `python blender/lekka.py`. Faktury liści: `python blender/liscie.py`. Silnik: `python blender/silnik.py`.
 
 ## Pomysły na później
-- baty według kroniki budowy, z żaglem rozprzowym
+- baty według kroniki budowy, pod żaglami
 - port, domy i Zakątek w jakości łodzi
 - cofki za ostrogą, dno zmieniające się w trakcie rejsu
