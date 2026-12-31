@@ -21,12 +21,14 @@ Na pawęży wisi stary dwusuw 8 KM. **M** przełącza wiosło i silnik.
 | C | ssanie, potrzebne na zimnym |
 | Spacja | linka: nawiń na koło, potem naciśnij i puść na żółtym |
 | G | bieg. Tylko na małym gazie, inaczej zetnie klin |
-| W, S | gaz |
+| W, S | gaz. Zimny odpala na zielonym polu START, ciepły z gazem prawie zdjętym |
 | A, D | ster |
 | X | stop |
 | R | naprawa: klin, pływak, iglica, świece |
+| I | instrukcja: budowa, odpalanie, jazda, objawy, naprawy |
+| Esc | przerwa, powrót albo od nowa |
 
-W menu „Silnik: zlecenia” czeka sześć zadań naprawczych. W regatach jest tylko wiosło.
+W menu „Silnik: zlecenia” czeka sześć zadań naprawczych i trzy poziomy: **Nauka** prowadzi krok po kroku, **Pomocnik** podpowiada na żądanie, **Majster** zostawia cię z instrukcją. W regatach jest tylko wiosło.
 
 Na telefonie są przyciski dotykowe. „Grafika” w menu przełącza jakość; tryb auto sam ją obniża, gdy gra zwalnia.
 

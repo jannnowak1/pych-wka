@@ -53,15 +53,17 @@ def flat(name, c, c2, sc_=40, bump=.3):
 IRON = flat('zelazo', '#2c2826', '#5c4a3c'); GLOVE = flat('rekawica', '#6d4a2b', '#94693f', 60, .5); CUFF = flat('mankiet', '#2f3d4d', '#4a5b6c', 60, .5)
 # ---------- kadłub ----------
 gx = lambda v, i: (v[2], v[0], v[1]); TS = [i / 40 * 2 - 1 for i in range(41)]; T = .03
+ss = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(min(1, max(0, (x - a) / (b - a))))
+Th = lambda t: T - .017 * ss(.72, 1, -t)  # deski schodzą się cieniej przy dziobnicy
 for s in (-1, 1):
-    # dwie dolne deski na zakładkę (druga zachodzi na pierwszą od zewnątrz), trzecia, obszewka, szersza i krótsza, dostawiona do czoła
-    for a, b, off, t0, m in ((0, .37, 0, -1, SIDE), (.30, .60, T + .001, -1, SIDE), (.604, 1.04, T + .001, -.905, SIDE)):
+    # dwie dolne deski na zakładkę (druga zachodzi na pierwszą od zewnątrz), trzecia, obszewka, szersza, dostawiona do czoła i wpuszczona w dziobnicę
+    for a, b, off, t0, m in ((0, .37, 0, -1, SIDE), (.30, .60, 1, -1, SIDE), (.604, 1.04, 1, -.985, SIDE)):
         S = []
         for t in [t0 + (1 - t0) * k / 40 for k in range(41)]:
-            w, y, W, Y = sec(t); z = t * L / 2; p = lambda u: (w + (W - w) * u + off, y - .03 + (Y - y + .03) * u); (x0, y0), (x1, y1) = p(a), p(b); S.append([(s * x0, y0, z), (s * x1, y1, z), (s * (x1 + T), y1 - .005, z), (s * (x0 + T), y0 - .010, z)])
+            w, y, W, Y = sec(t); z = t * L / 2; q_ = Th(t); p = lambda u: (w + (W - w) * u + off * (q_ + .001), y - .03 + (Y - y + .03) * u); (x0, y0), (x1, y1) = p(a), p(b); S.append([(s * x0, y0, z), (s * x1, y1, z), (s * (x1 + q_), y1 - .005, z), (s * (x0 + q_), y0 - .010, z)])
         strip('burta', S, lambda v, i: (v[2], v[1], v[0] * .3), m)
     S = []
-    for t in TS[2:-1]: w, y, W, Y = sec(t); z = t * L / 2; S.append([(s * (w + T + .001), y - .045, z), (s * (w + T + .028), y + .012, z), (s * (w + T + .034), y + .010, z), (s * (w + T + .007), y - .047, z)])
+    for t in TS[2:-1]: w, y, W, Y = sec(t); z = t * L / 2; q_ = Th(t); S.append([(s * (w + q_ + .001), y - .045, z), (s * (w + q_ + .028), y + .012, z), (s * (w + q_ + .034), y + .010, z), (s * (w + q_ + .007), y - .047, z)])
     strip('bednarka', S, gx, IRON, bevel=0)
 N = 5
 for j in range(N):
@@ -100,12 +102,16 @@ for i in range(9):
     x = -.33 + i * .0825; strip('listwa', [[(x - .034, .128, z), (x + .034, .128, z), (x + .034, .106, z), (x - .034, .106, z)] for z in np.linspace(-1.1 + random.uniform(0, .03), 1.98, 14)], gx, FLOOR, bevel=.004)
 for i in range(4): zc = 2.2 + i * .2; w, y, W, Y = sec(min(zc, 3.4) / 3.5); plank(-w - .02, w + .02, y + .075, y + .1, zc - .094, zc + .094, lambda v, i: (v[0], v[2], v[1]), FLOOR)
 # dziobnica z klocka dębowego: obły czub i kliny wchodzące między burty
-w, y, W, Y = sec(-1); S = []
-for k in range(12):
-    u = k / 11; z = -3.72 + .55 * u; R = .196 * (1 - .16 * (1 - u) ** 6) * (1 if u < .5 else 1 - .05 * (u - .5)); cy = Y - .13 + .02 * (1 - u); ring = []
-    for a in range(20): q = a / 20 * math.tau; x = math.cos(q) * R; yy = math.sin(q); yy = yy * R * (.53 if yy > 0 else 1.5 - .3 * (1 - u)); ring.append((x * (1 if yy > 0 else 1 - .45 * min(1, -yy / .26)), cy + .06 + yy, z))
+w1, y1_, W1, Y1 = sec(-1); S = []
+for k in range(22):
+    u = k / 21; z = -3.74 + .70 * u; t = max(-1, z / 3.5); w, y, W, Y = sec(t); R = .19 * (1 - .22 * (1 - min(1, u / .28)) ** 2.5); yt = Y1 - .07 + .1 * (1 - .12 * (1 - min(1, u / .28)) ** 2); yt += (Y + .012 - yt) * ss(.3, .62, u); yb = Y1 - .07 - .245 * (1 - .45 * (1 - min(1, u / .34)) ** 2); yb += (max(y + .02, yb) - yb) * ss(.34, .6, u); yb -= .05 * math.exp(-((u - .345) / .07) ** 2)
+    m = ss(.3, .52, u); ring = []  # przód obły, dalej klin dopasowany do wewnętrznej strony burt
+    for a in range(28):
+        q = a / 28 * math.tau; c, e = math.cos(q), math.sin(q); yc = Y1 - .07 + ((yt + yb) / 2 - Y1 + .07) * m; yy = yc + (e * (yt - yc) if e > 0 else -e * (yb - yc)); xr = c * R * (1 if e > 0 else 1 - .22 * e * e)
+        v_ = min(1.04, max(0, (yy - y + .03) / (Y - y + .03))); inn = w + (W - w) * v_ + (Th(t) + .001 if v_ > .3 else 0) + .004; xh = math.copysign(min(1, abs(c) * 1.9) ** .7, c) * inn; ring.append((xr + (xh - xr) * m, yy, z))
     S.append(ring)
-strip('dziobnica', S, lambda v, i: (v[2], v[0], v[1]), OAK, bevel=.01)
+strip('dziobnica', S, lambda v, i: (v[2], v[0], v[1]), OAK, bevel=.012)
+w, y, W, Y = sec(-1)
 def link(c, R, r, rot, m=IRON, el=1.5):
     vs, fs = [], []; A, C = 10, 5
     for i in range(A):

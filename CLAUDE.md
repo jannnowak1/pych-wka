@@ -17,8 +17,11 @@ Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodz
 - Przez port przepływa trochę wody, ale przy lewym brzegu jest za płytko dla łodzi i wystaje drzewo.
 - Na południe od ostrogi biegnie **opaska rzeczna** (nie mówimy „tama”): niski pas białego wapienia, wysoka trawa za koroną, w środku tzw. kwadraty, czyli spokojna woda przedzielona poprzeczkami co ok. 190 m. W kodzie: `DIKE`.
 - Pych: górna dłoń z góry na końcu wiosła, zapieramy się. Drąg w trakcie pchania kładzie się coraz ostrzej, to nie jest ruch jak przy wiosłowaniu.
-- Burty: dwie dolne deski na zakładkę, trzecia („obszewka”) szersza, krótsza, do czoła.
-- Silnik: dwusuw 8 KM, ok. 20 km/h z prądem i 14 pod prąd. Bieg na dużym gazie ścina klin. Na czapie napis „Kłudzie”, bez znaku firmowego producenta.
+- Burty: dwie dolne deski na zakładkę, trzecia („obszewka”) szersza, do czoła. Wszystkie mają się gładko schodzić z dziobnicą.
+- Silnik: dwusuw 8 KM, ok. 19 km/h z prądem i 12-13 pod prąd, rusza szybko (10 km/h w ok. 3 s). Bieg na dużym gazie ścina klin. Na czapie napis „Kłudzie”, bez znaku firmowego producenta.
+
+## Silnik: podpowiedzi
+`moNext()` zwraca następny krok i steruje panelem „Co teraz?”. Po każdej zmianie w logice silnika sprawdź, czy da się skończyć zlecenia, robiąc tylko to, co podpowiada (na poziomie Nauka).
 
 ## Modele
 `python blender/lodz.py pelny` (pip install bpy pillow, kilka minut), potem `python blender/lekka.py`. Faktury liści: `python blender/liscie.py`. Silnik: `python blender/silnik.py`.
