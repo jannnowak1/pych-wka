@@ -20,6 +20,8 @@ Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodz
 - Burty: dwie dolne deski na zakładkę, trzecia („obszewka”) szersza, do czoła. Wszystkie mają się gładko schodzić z dziobnicą.
 - Silnik: dwusuw 8 KM, ok. 19 km/h z prądem i 12-13 pod prąd, rusza szybko (10 km/h w ok. 3 s). Bieg na dużym gazie ścina klin. Na czapie napis „Kłudzie”, bez znaku firmowego producenta.
 
+- Ryby: w Wiśle jest ich mało, więc zdarzenia są rzadkie (co kilka minut). Boleń uderza głośno na granicy nurtu, kleń cicho cmoka pod brzegiem, szczupak kręci koła w spokojnej wodzie. Żadnych skaczących co chwilę ryb.
+
 ## Zderzenia
 Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy styk z obrysem kadłuba i impuls w punkcie uderzenia (odbicie, obrót, tarcie), `propRock()` sprawdza śrubę. Energia po uderzeniu nie może rosnąć.
 
