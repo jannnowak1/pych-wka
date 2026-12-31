@@ -60,6 +60,57 @@ for b in range(3):
 # uchwyt na pawęży ze śrubami
 for s in (-1, 1): bx(s * .07, -.05, -.055, .022, .16, .018, LEG, 'uchwyt'); bx(s * .07, .02, -.01, .022, .022, .11, LEG, 'uchwyt'); bx(s * .07, -.06, .045, .022, .18, .018, LEG, 'uchwyt'); cyl((s * .07, -.08, -.115), (s * .07, -.08, -.02), .007, .007, STEEL, 'uchwyt', 10); cyl((s * .07 - .03, -.08, -.112), (s * .07 + .03, -.08, -.112), .006, .006, STEEL, 'uchwyt', 8)
 cyl((-.095, .015, .05), (.095, .015, .05), .012, .012, STEEL, 'uchwyt', 12)
+# ---------- osprzęt i detale ----------
+def bolt(a, d, r=.0055, m=None, grp='mot'):  # łeb sześciokątny z podkładką
+    a = Vector(a); d = Vector(d).normalized(); m = m or STEEL; cyl(a, a + d * .0015, r * 1.7, r * 1.7, m, grp, 10, 0); cyl(a + d * .0015, a + d * .0065, r, r, m, grp, 6, .0006)
+def clip(p, m=STEEL, r=.009): cyl((p[0], p[1] - .004, p[2]), (p[0], p[1] + .004, p[2]), r, r, m, 'mot', 10, 0)
+# czapa: szpary powietrza po bokach, zatrzaski, uchwyt do zdejmowania, przetłoczenie
+for s in (-1, 1):
+    for k in range(5): bx(s * .1425, .335 + k * .0135, .15, .006, .005, .12 - k * .008, BLK, 'czapa', .001)
+    bx(s * .149, .128, .06, .008, .034, .026, STEEL, 'czapa', .002); bx(s * .154, .146, .06, .006, .012, .018, STEEL, 'czapa', .001); bx(s * .149, .128, .24, .008, .034, .026, STEEL, 'czapa', .002); bx(s * .154, .146, .24, .006, .012, .018, STEEL, 'czapa', .001)
+tube([(-.045, .33, .285), (-.045, .345, .338), (-.03, .35, .35), (.03, .35, .35), (.045, .345, .338), (.045, .33, .285)], .0075, BLK, 'czapa')
+# głowica: dwa rzędy śrub, wspornik cewek, blaszki
+for y in (.12, .185, .25):
+    for x in (-.045, .052): bolt((x, y, .26), (0, 0, 1))
+bx(.078, .18, .17, .008, .13, .085, STEEL, 'mot', .001)
+for y in (.15, .21):
+    bolt((.083, y - .012, .205), (1, 0, 0), .0035); tube([(.095, y, .14), (.10, y + .012, .10), (.07, .262, .07), (.03, .278, .06)], .0028, BLK, 'mot', 6); cyl((.095, y, .20), (.095, y, .212), .008, .006, GUM, 'mot', 10)
+# iskrownik pod kołem zamachowym: podstawa z żebrem, dźwignia przyspieszenia zapłonu i cięgno do przepustnicy
+cyl((0, .268, .11), (0, .284, .11), .092, .094, ALU, 'mot', 32); bx(-.098, .274, .10, .034, .006, .016, STEEL, 'mot', .001); cyl((-.112, .27, .10), (-.112, .283, .10), .004, .004, BRASS, 'mot', 8, 0); tube([(-.112, .274, .10), (-.116, .24, .085), (-.113, .20, .035)], .0026, STEEL, 'mot', 6)
+# gaźnik: kołnierz ze śrubami, dźwigienka, korek spustowy, siatka wlotu, popychacz pływaka
+for q in (-1, 1): bolt((-.066 + q * .018, .19 + q * .022, .066), (-.62, 0, -.78), .0045, BRASS)
+bx(-.082, .222, .045, .022, .004, .008, STEEL, 'mot', .0008); cyl((-.095, .108, .055), (-.095, .115, .055), .009, .009, BRASS, 'mot', 6); cyl((-.095, .196, .055), (-.095, .206, .055), .0045, .004, BRASS, 'mot', 8); cyl((-.095, .196, .055), (-.095, .2, .055), .02, .017, BRASS, 'mot', 16)
+for q in range(3): a_ = q / 3 * tau; bolt((-.095 + cs(a_) * .024, .196, .055 + sn_(a_) * .024), (0, 1, 0), .003, STEEL)
+for q in (-1, 0, 1): tube([(-.1125 + q * .012, .167, .0055 - q * .0095), (-.1125 + q * .012, .213, .0055 - q * .0095)], .0012, STEEL, 'mot', 5); tube([(-.137, .19 + q * .012, .026), (-.089, .19 + q * .012, -.013)], .0012, STEEL, 'mot', 5)
+cyl((-.07, .275, .03), (-.07, .279, .03), .0165, .013, BRASS, 'mot', 20)
+for q in range(14): a_ = q / 14 * tau; bx(-.07 + cs(a_) * .0162, .269, .03 + sn_(a_) * .0162, .002, .011, .002, BRASS, 'mot', 0)
+# pompa paliwa z odstojnikiem, opaski na wężykach, króciec
+bx(-.082, .145, .125, .03, .05, .045, ALU, 'mot', .005); cyl((-.098, .145, .125), (-.106, .145, .125), .02, .018, ALU, 'mot', 20); [bolt((-.1, .145 + sn_(q / 4 * tau + .78) * .017, .125 + cs(q / 4 * tau + .78) * .017), (-1, 0, 0), .003) for q in range(4)]
+tube([(-.085, .118, .12), (-.10, .10, .10), (-.115, .125, .075), (-.108, .15, .062)], .005, GUM, 'mot'); clip((-.085, .115, .12), STEEL, .0065); cyl((-.1, .05, -.06), (-.1, .05, -.09), .010, .009, BRASS, 'mot', 12)
+# misa: krawędź ze śrubami, dźwignia biegu z gałką, stacyjka z guzikiem STOP
+for q in range(10): a_ = q / 10 * tau; bolt((cs(a_) * .125, .112, .13 + sn_(a_) * .185), (0, 1, 0), .004)
+cyl((.135, .075, .06), (.155, .075, .06), .02, .018, ALU, 'mot', 18); bolt((.155, .075, .06), (1, 0, 0), .006); tube([(.158, .075, .06), (.162, .12, .035), (.164, .165, .012)], .006, STEEL, 'mot', 8); cyl((.164, .165, .012), (.166, .195, 0), .012, .013, BLK, 'mot', 14, .003)
+cyl((.07, .085, -.055), (.07, .085, -.074), .016, .016, BLK, 'mot', 16); cyl((.07, .085, -.074), (.07, .085, -.081), .009, .008, RED, 'mot', 14)
+# noga: kołnierz, amortyzatory gumowe, krzyżak, obejma, wylot wody kontrolnej, wydech, kratka ssąca, śruby przekładni, anoda
+solid([sup(yy, .062, .092, .11, 2.6) for yy in (-.168, -.154)], LEG, 'mot', .002); [bolt((sx * .05, -.154, .11 + sz * .068), (0, 1, 0), .0045) for sx in (-1, 1) for sz in (-1, 1)]
+for s in (-1, 1):
+    for y in (-.02, -.40): cyl((s * .03, y, .055), (s * .052, y, .055), .019, .019, GUM, 'mot', 16); cyl((s * .052, y, .055), (s * .056, y, .055), .021, .021, STEEL, 'mot', 16); bolt((s * .056, y, .055), (s, 0, 0), .006)
+    for k in range(6): bx(s * .0262, -.735 - k * .009, .125, .004, .0035, .05, BLK, 'mot', 0)
+    for z in (.06, .19): bolt((s * .037, -.872, z), (s, .25, 0), .005)
+cyl((0, -.02, .03), (0, -.42, .03), .022, .022, LEG, 'mot', 18); [cyl((0, y, .03), (0, y - .02, .03), .027, .027, STEEL, 'mot', 18) for y in (-.03, -.39)]; bx(0, -.42, .06, .09, .035, .05, LEG, 'mot', .006); bx(0, -.02, .05, .085, .035, .055, LEG, 'mot', .006)
+cyl((-.035, .05, .24), (-.04, .036, .30), .006, .005, BRASS, 'mot', 10); solid([[(x * k, y, zz) for x, y in ((-.022, -.60), (.022, -.60), (.018, -.66), (-.018, -.66))] for zz, k in ((.18, .9), (.197, 1))], LEG, 'mot', .002); bx(0, -.63, .198, .028, .036, .002, BLK, 'mot', 0)
+solid([[(x, y, z) for x, z in ((-.004, .20), (.004, .20), (.003, .265), (-.003, .265))] for y in (-.735, -.70)], ALU, 'mot', .001); cyl((0, -.952, .06), (0, -.952, .062), .01, .01, STEEL, 'mot', 8, 0)
+# wał napędowy widoczny za śrubą: uszczelniacz
+cyl((0, -.9, .232), (0, -.9, .24), .02, .02, BLK, 'mot', 16, 0)
+# uchwyt: talerzyki śrub z motylkami, łuk regulacji pochylenia z otworami, linka zabezpieczająca
+for s in (-1, 1):
+    cyl((s * .07, -.08, -.022), (s * .07, -.08, -.016), .021, .021, STEEL, 'uchwyt', 18)
+    for k in range(5): cyl((s * .0815, -.045 - k * .022, .046 + .004 * k), (s * .0825, -.045 - k * .022, .046 + .004 * k), .0045, .0045, BLK, 'uchwyt', 10, 0)
+    bolt((s * .081, .015, .05), (s, 0, 0), .009, STEEL, 'uchwyt')
+cyl((-.088, -.111, .06), (.088, -.111, .06), .005, .005, STEEL, 'uchwyt', 10); tube([(.055, .02, -.02), (.05, -.05, -.09), (.02, -.13, -.075), (-.02, -.14, -.07), (-.06, -.1, -.09)], .003, STEEL, 'uchwyt', 6)
+# zbiornik: przetłoczenia, wlew z odpowietrznikiem, złączka, pas
+for y in (.06, .15): solid([sup(y - .006, .2035, .1385, 0, 4.5), sup(y + .006, .2035, .1385, 0, 4.5)], ORG, 'bak', .003)
+cyl((-.1, .24, 0), (-.1, .247, 0), .012, .01, STEEL, 'bak', 12); [bx(-.1 + cs(q / 12 * tau) * .035, .226, sn_(q / 12 * tau) * .035, .004, .022, .004, BLK, 'bak', 0) for q in range(12)]; cyl((.14, .205, .04), (.14, .24, .04), .012, .01, BRASS, 'bak', 12); cyl((.14, .205, .04), (.14, .212, .04), .02, .02, STEEL, 'bak', 6)
 # rumpel z manetką gazu, w stronę dziobu
 tube([(.0, .075, -.03), (0, .085, -.14), (0, .10, -.28)], .013, LEG, 'rumpel', 10); cyl((0, .10, -.27), (0, .125, -.46), .019, .0195, GUM, 'rumpel', 16); cyl((0, .125, -.46), (0, .1262, -.47), .021, .018, GUM, 'rumpel', 16)
 for k in range(7): cyl((0, .1025 + k * .0032, -.29 - k * .024), (0, .1033 + k * .0032, -.296 - k * .024), .0212, .0212, GUM, 'rumpel', 16, 0)
@@ -68,4 +119,4 @@ solid([[(x, y, z) for x, y, z in sup(y, a, b, 0, 4.5)] for y, a, b in ((0, .19, 
 A = SRC[SRC.index('# ---------- wspólny atlas'):SRC.index('# podgląd')]; A = A.replace("{'boat': (0, 0, 0), 'oar': (4, 0, 0), 'h0': (6, 0, 0), 'h1': (7, 0, 0), 'rk': (8, 0, 0)}[g]", "(2 * list(obs).index(g), 0, 0)").replace("obs['boat']", "obs['mot']").replace("'lodz_", "'silnik_").replace('lodz.json', 'silnik.json').replace('distance = .5', 'distance = .25'); SIZE = 1024; assert '(4, 0, 0)' not in A; exec(A)
 for g, o in obs.items(): o.location = {'kolo': (0, -.11, 0), 'sruba': (0, -.24, -.9), 'bak': (-.55, .1, -.8), 'czapa': (.42, -.1, -.35)}.get(g, (0, 0, 0)); o.select_set(False)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 40; q = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); q.data.energy = 4; q.rotation_euler = (.8, .2, -.6); sc.collection.objects.link(q); sc.world.color = (.4, .46, .52); sc.cycles.samples = 40; sc.render.resolution_x = 900; sc.render.resolution_y = 700; sc.view_settings.view_transform = 'Standard'
-for n, (p, t) in enumerate((((-1.3, 1.5, .5), (0, -.1, -.3)), ((-.55, .55, .62), (-.02, -.1, .2)))): cam.location = p; cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.render.filepath = os.path.join(HERE, f'm{n}.png'); bpy.ops.render.render(write_still=True)
+for n, (p, t) in enumerate((((-1.3, 1.5, .5), (0, -.1, -.3)), ((-.55, .55, .62), (-.02, -.1, .2)), ((.75, -1.15, .1), (0, -.1, -.35)))): cam.location = p; cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.render.filepath = os.path.join(HERE, f'm{n}.png'); bpy.ops.render.render(write_still=True)

@@ -79,18 +79,20 @@ for a, b in ((0, .5), (.51, 1.12)):
     p = lambda u: (w + (W - w) * u, y + (Y - y) * u); (x0, y0), (x1, y1) = p(a), p(b); x0 += .05; x1 += .055; z = L / 2; strip('pawez', [[(-x0, y0 - .02 * (a == 0), z + q), (x0, y0 - .02 * (a == 0), z + q), (x1, y1, z + q + .03), (-x1, y1, z + q + .03)] for q in (-.028, .028)], lambda v, i: (v[0], v[1], v[2]), SIDE)
 # wręgi: denniki i krzywulce
 for n, z in enumerate((-2.62, -1.78, -.88, .08, 1.02, 1.95, 2.8)):
-    w, y, W, Y = sec(z / 3.5); r = random.uniform; fl = [(-w + .005, y + .002), (w - .005, y + .002), (w - .03, y + .062 + r(0, .012)), (-w + .03, y + .062 + r(0, .012))]
+    w, y, W, Y = sec(z / 3.5); r = random.uniform; fl = [(-w + .001, y - .003), (w - .001, y - .003), (w - .03, y + .062 + r(0, .012)), (-w + .03, y + .062 + r(0, .012))]
     strip('dennik', [[(a, b, z + q) for a, b in fl] for q in (-.036, .036)], lambda v, i: (v[0], v[1], v[2]), RIB, bevel=.007)
     for s in (-1, 1):
-        zz = z + (.066 if (n + (s > 0)) % 2 else -.066); P = []; ln = r(.86, .97); t0 = .075
-        for k in range(9):
-            u = k / 8
-            if u < .36: a = u / .36; c = (w - .27 + .27 * a - .012, y + .002); nn = (0, 1)
-            else: a = (u - .36) / .64 * ln; c = (w + (W - w) * a - .004, y + (Y - y) * a); nn = (-.86, .5)
-            th = t0 * (1.35 if 2 <= k <= 4 else 1) * (1 - .45 * max(0, u - .4)) * (1 + r(-.06, .06)); bend = smooth = min(1, max(0, (u - .22) / .22)); nx = -.86 * bend; ny = 1 - .5 * bend; P.append((c, (c[0] + nx * th, c[1] + ny * th)))
-        poly = [p[0] for p in P] + [p[1] for p in reversed(P)]; v = [(s * a, b, zz + q) for q in (-.032, .032) for a, b in poly]; m_ = len(poly); h = m_ // 2
+        # krzywulec wcięty na zakładkę: przylega do dolnej deski, a wyżej do obszewki cofniętej o grubość deski; każda strona liczona ze swojego przekroju
+        zz = z + (.066 if (n + (s > 0)) % 2 else -.066); ln = r(.93, .985); t0 = .078; rn = [1 + r(-.06, .06) for _ in range(12)]; polys = []
+        for dz in (-.032, .032):
+            t_ = (zz + dz) / 3.5; w, y, W, Y = sec(t_); q_ = Th(t_); side = lambda v, o: (w + (W - w) * v + o * (q_ + .001) + .004, y - .03 + (Y - y + .03) * v); P = []; v0 = .04 / (Y - y + .03)
+            pts = [((w - .29 + .27 * a, y - .003), (0, 1), 0) for a in (0, .4, .75)] + [(side(v, o), (-.86, .5), v) for v, o in ((v0, 0), (.2, 0), (.362, 0), (.374, 1), (.5, 1), (.64, 1), (.76, 1), (.87, 1), (ln, 1))]
+            for k, (c, nn, v) in enumerate(pts):
+                b = (0, .12, .5, .8, 1)[min(k, 4)]; c0 = (c[0] - (q_ + .001 if v > .37 else 0), c[1]); th = t0 * (1.4 if 2 <= k <= 4 else 1.12 if k == 5 else 1) * (1 - .42 * max(0, v - .3)) * rn[k]; P.append((c, (c0[0] - .86 * b * th, c0[1] + (1 - .5 * b) * th)))
+            polys.append([p[0] for p in P] + [p[1] for p in reversed(P)])
+        v = [(s * a, b, zz + dz) for dz, poly in zip((-.032, .032), polys) for a, b in poly]; m_ = len(polys[0]); h = m_ // 2
         f = [(i, i + 1, m_ - 2 - i, m_ - 1 - i) for i in range(h - 1)]; F = f + [tuple(m_ + i for i in reversed(q)) for q in f] + [(i, (i + 1) % m_, m_ + (i + 1) % m_, m_ + i) for i in range(m_)]
-        mesh('krzywulec', v, F, lambda v, i: (abs(v[0]) * .7 + v[1], v[0] - v[1], v[2]), RIB, bevel=.008)
+        mesh('krzywulec', v, F, lambda v, i: (abs(v[0]) * .7 + v[1], v[0] - v[1], v[2]), RIB, bevel=.006)
 # ławka masztowa z otworem i podporami
 z0 = -1.42; w, y, W, Y = sec(z0 / 3.5); yb = Y - .055
 def plank(x0, x1, y0, y1, z0, z1, g, m, **k): return strip('deska', [[(x, y0, z0), (x, y1, z0), (x, y1, z1), (x, y0, z1)] for x in np.linspace(x0, x1, 9)], g, m, **k)
