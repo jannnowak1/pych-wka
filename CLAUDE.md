@@ -23,6 +23,9 @@ Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodz
 ## Zderzenia
 Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy styk z obrysem kadłuba i impuls w punkcie uderzenia (odbicie, obrót, tarcie), `propRock()` sprawdza śrubę. Energia po uderzeniu nie może rosnąć.
 
+## Płycizna na silniku
+`sd` w `motor()` mówi, jak głęboko śruba siedzi w piachu (od 60 cm). Silnik podskakuje (`MO.tilt`), obroty skaczą, duży gaz zużywa klin (`MO.wear`), lekki gaz (10-45%) wypłukuje rowek (`G.wash`) i pozwala się wygrzebać.
+
 ## Telefon
 `COARSE` (dotyk) wczytuje `dane/tel.json` (bez pełnej łodzi), liczy odbicie co drugą klatkę i ma własną drabinkę jakości `QT`. Po zmianie w `dane/lodz.json` zrób na nowo `tel.json`: to ten sam plik bez części `boat`. Teksty z nazwami klawiszy przechodzą przez `kt()`.
 
