@@ -1,0 +1,29 @@
+# Pychówka: instrukcja dla agenta
+
+Hobbystyczna gra przeglądarkowa 3D (Three.js, bez kroku budowania). Język gry i rozmowy z Janem: **polski**.
+
+## Zasady
+1. **Zdjęcia i Street View tylko do podglądu.** Nie wkładamy do repo zdjęć, kadrów z filmów ani tekstur z Google. Wyjątek: zdjęcia, które Jan sam da na tekstury.
+2. **Realia mają znaczenie.** Technika pychu, „na ruma”, zaparcie o tył burty, budowa łodzi i nurt mają się zgadzać z tym, co mówi Jan. Zna to miejsce i te łodzie.
+3. **Wydajność.** Gra ma działać też na słabszym sprzęcie. Przed zmianą i po niej uruchom `node testy/wydajnosc.mjs`. Punkt odniesienia przy jakości „wysoka”: ok. 0,7-0,9 mln trójkątów i 220-270 rysowań na klatkę.
+4. **Po zmianie fizyki lub rzeki** uruchom `node testy/bot.mjs`. Bot ma dopłynąć na każdym układzie dna.
+5. **Commity** małe, po polsku: `fizyka: ...`, `grafika: ...`, `rzeka: ...`.
+
+## Układ współrzędnych
+Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodzi to -z. Port i ostroga są na lewym, zachodnim brzegu.
+
+## Kłudzie: fakty od Jana
+- Przy samym końcu ostrogi jest 3,5-4 m i tam płynie najszybciej.
+- Przez port przepływa trochę wody, ale przy lewym brzegu jest za płytko dla łodzi i wystaje drzewo.
+- Na południe od ostrogi biegnie **opaska rzeczna** (nie mówimy „tama”): niski pas białego wapienia, wysoka trawa za koroną, w środku tzw. kwadraty, czyli spokojna woda przedzielona poprzeczkami co ok. 190 m. W kodzie: `DIKE`.
+- Pych: górna dłoń z góry na końcu wiosła, zapieramy się. Drąg w trakcie pchania kładzie się coraz ostrzej, to nie jest ruch jak przy wiosłowaniu.
+- Burty: dwie dolne deski na zakładkę, trzecia („obszewka”) szersza, krótsza, do czoła.
+- Silnik: dwusuw 8 KM, ok. 20 km/h z prądem i 14 pod prąd. Bieg na dużym gazie ścina klin. Na czapie napis „Kłudzie”, bez znaku firmowego producenta.
+
+## Modele
+`python blender/lodz.py pelny` (pip install bpy pillow, kilka minut), potem `python blender/lekka.py`. Faktury liści: `python blender/liscie.py`. Silnik: `python blender/silnik.py`.
+
+## Pomysły na później
+- baty według kroniki budowy, z żaglem rozprzowym
+- port, domy i Zakątek w jakości łodzi
+- cofki za ostrogą, dno zmieniające się w trakcie rejsu
