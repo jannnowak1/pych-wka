@@ -1,0 +1,14 @@
+import { chromium } from 'playwright'; import fs from 'fs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+const VW=process.argv[2]==='pion'?{width:390,height:780}:{width:844,height:390};const cx=await b.newContext({viewport:VW,deviceScaleFactor:3,isMobile:true,hasTouch:true});const p=await cx.newPage(); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall/.test(m.text()) && console.log(m.text().slice(0, 900))); p.on('pageerror', e => { console.log('ERR', e.message, e.stack?.slice(0, 300)); setTimeout(() => process.exit(1), 300); });
+await p.addInitScript(() => { try { localStorage.pychowka_dno = '{"seed":3333}' } catch { } });
+await p.route('**/three.module.min.js', r => r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync('node_modules/three/build/three.module.min.js') })); await p.route('**/fonts.googleapis.com/**', r => r.abort());
+await p.route('http://t.local/**', r => { const u = new URL(r.request().url()).pathname; r.fulfill(u === '/' ? { contentType: 'text/html', body: fs.readFileSync('index.html') } : { contentType: u.endsWith('.js') ? 'text/javascript' : u.endsWith('png') ? 'image/png' : u.endsWith('webp') ? 'image/webp' : 'application/json', body: fs.readFileSync('.' + u) }); });
+const T0=Date.now();await p.goto('http://t.local/'); await p.waitForFunction(() => window.__pych, null, { timeout: 120000 }); await p.waitForFunction(()=>!document.getElementById('go').disabled,null,{timeout:120000});console.log('start po',Date.now()-T0,'ms');await p.screenshot({path:'m0.png'});await p.tap('#go');
+
+
+const sh=async(f,fn)=>{await p.evaluate(fn);await p.waitForTimeout(3500);await p.screenshot({path:f,timeout:90000})};
+await sh('m1.png',()=>{document.getElementById('msg').style.opacity=0});await sh('m2.png',()=>{const{MO,G}=__pych;__pych.startQuest(0);document.getElementById('msg').style.opacity=0});
+await sh('m3.png',()=>{const{MO,G}=__pych;MO.on=1;MO.warm=1;MO.bowl=1;MO.rpm=3000;MO.thr=.6;MO.gear=1;MO.next=1e9;G.p.set(-20,0,40);G.yaw=1;document.getElementById('msg').style.opacity=0});
+await sh('m4.png',()=>{const{MO}=__pych;MO.on=0;MO.gear=0;MO.pin=0;__pych.fixUI('klin')});
+console.log(await p.evaluate(()=>{const{G,R,draw}=__pych,o=['lvl '+__pych.lvl+' '+R.domElement.width+'x'+R.domElement.height];for(const[n,x,z,y]of[['ostroga',-71,26,-1.95],['zatoka',-92,-34,1.9],['srodek',-10,10,1.5]]){G.on=true;G.p.set(x,0,z);G.v.set(0,0,0);G.yaw=y;R.info.autoReset=false;for(let i=0;i<2;i++)draw(1/60);R.info.reset();const gl=R.getContext(),px=new Uint8Array(4),t=performance.now();for(let i=0;i<4;i++)draw(1/60);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const r=R.info.render;o.push(n+' '+((performance.now()-t)/4|0)+' ms, '+(r.triangles/4e3|0)+' tys, '+(r.calls/4|0))}return o.join(' | ')}));await b.close();

@@ -1,0 +1,25 @@
+{
+ "name": "Pychówka: Kłudzie",
+ "short_name": "Pychówka",
+ "lang": "pl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#1d2b2c",
+ "theme_color": "#1d2b2c",
+ "icons": [
+  {
+   "src": "dane/ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "dane/ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

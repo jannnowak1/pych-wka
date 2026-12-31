@@ -30,7 +30,10 @@ Na pawęży wisi stary dwusuw 8 KM. **M** przełącza wiosło i silnik.
 
 W menu „Silnik: zlecenia” czeka sześć zadań naprawczych i trzy poziomy: **Nauka** prowadzi krok po kroku, **Pomocnik** podpowiada na żądanie, **Majster** zostawia cię z instrukcją. W regatach jest tylko wiosło.
 
-Na telefonie są przyciski dotykowe. „Grafika” w menu przełącza jakość; tryb auto sam ją obniża, gdy gra zwalnia.
+## Telefon
+Na telefonie gra włącza lżejszy obraz i sterowanie dotykiem: strzałki pod lewym kciukiem, pych, linka i suwak gazu pod prawym. Najwygodniej w poziomie. Android przechodzi na pełny ekran sam. Na iPhonie otwórz link w Safari i wybierz Udostępnij, potem „Do ekranu początkowego”.
+
+„Grafika” w menu przełącza jakość; tryb auto sam ją obniża, gdy gra zwalnia.
 
 ## Uruchomienie u siebie
 Gra wczytuje pliki obok siebie, więc potrzebuje prostego serwera:
