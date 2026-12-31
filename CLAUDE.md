@@ -22,6 +22,12 @@ Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodz
 
 - Ryby: w Wiśle jest ich mało, więc zdarzenia są rzadkie (co kilka minut). Boleń uderza głośno na granicy nurtu, kleń cicho cmoka pod brzegiem, szczupak kręci koła w spokojnej wodzie. Żadnych skaczących co chwilę ryb.
 
+## Pych: ruch wiosła
+`down` prowadzi pióro nad wodą, potem w dół aż do dna (czas zależy od głębokości), dopiero potem `push`, na końcu `lift` wzdłuż drąga. Dłoń siedzi na końcu sztywnego drąga, ruch wygładza sprężyna `D`.
+
+## Ptaki
+Kadłuby `loft()`, skrzydła `wingP()` z dwóch części, `flapW()`. Śmieszki w szacie jesiennej (biała głowa, plamka za okiem), białogłowe większe z żółtym dziobem; głosy `gullVoice()` rzadko, co kilkanaście-kilkadziesiąt sekund.
+
 ## Zderzenia
 Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy styk z obrysem kadłuba i impuls w punkcie uderzenia (odbicie, obrót, tarcie), `propRock()` sprawdza śrubę. Energia po uderzeniu nie może rosnąć.
 
@@ -29,7 +35,7 @@ Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy 
 `sd` w `motor()` mówi, jak głęboko śruba siedzi w piachu (od 60 cm). Silnik podskakuje (`MO.tilt`), obroty skaczą, duży gaz zużywa klin (`MO.wear`), lekki gaz (10-45%) wypłukuje rowek (`G.wash`) i pozwala się wygrzebać.
 
 ## Żagiel
-`sail()` liczy wiatr pozorny (wiatr minus prędkość łodzi nad dnem), nośność i opór grota i foka, przechył i dryf. Opór boczny jest pod żaglem o połowę mniejszy, bo dno jest płaskie: na wiatr wychodzi się tylko z pomocą nurtu. Tak ma zostać. Takielunek według zdjęć Jana: grot szerszy u góry, przywiązany linką do masztu, rozprza od dołu masztu do rogu, fok do dziobu. Test: `testy/zagiel.mjs`.
+`sail()` liczy wiatr pozorny (wiatr minus prędkość łodzi nad dnem), nośność i opór żagla, przechył i dryf. Opór boczny jest pod żaglem o połowę mniejszy, bo dno jest płaskie: na wiatr wychodzi się tylko z pomocą nurtu. Tak ma zostać. Takielunek według zdjęć Jana: grot szerszy u góry, przywiązany linką do masztu, rozprza od dołu masztu do rogu, po nawietrznej. **Tylko jeden żagiel, bez foka** (życzenie Jana). Wiosło-ster przechodzi nad rufą na burtę skrętu (`SA.flip`). Woda idzie przez burtę dopiero przy ogromnym przechyle, poza tym łódź powoli podcieka do 13%. Płótno: `zagiel/herb.svg` (własny rysunek według dawnego herbu Solca), faktury: `node zagiel/plotno.mjs`. Test: `testy/zagiel.mjs`.
 
 ## Pora dnia
 `PD` i `daytime()`; po zmianie słońca trzeba wywołać `bakeShadow()`.
