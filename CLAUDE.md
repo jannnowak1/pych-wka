@@ -55,6 +55,12 @@ Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i s
 ## Przedmioty na wodzie
 `PLY` i `plywa()`: patyki, gałąź, trzcina, piana, liście, bardzo rzadko butelka i puszka. Niesie je `current()`, obraca różnica prądu na końcach, kadłub je odsuwa. `PLW.n` to najwięcej naraz. Jan: **nie przesadzać**.
 
+## Stan wody i siła wiatru
+`WOD` (0-3 m) to wezbranie: lustro zostaje na y=0, a `stan(W)` opuszcza ziemię i wszystko, co na niej stoi, `depth()` dostaje +W, a `prad()` liczy prąd od nowa (`WF` mówi, ile razy szybciej). Zalany brzeg i krzaki hamują wodę, więc tamtędy da się iść pod prąd na wiośle. Łodzie na brzegu unosi woda, auta pod wodą znikają, zalane ognisko zastępuje latarnia (`LAT`). Zlecenia i regaty zawsze na stanie zwykłym (`naStan(0)`). Więcej śmieci: `PLW`, a pole `fl` w `PLY` mówi, od jakiego stanu rzecz płynie. Bot musi dopłynąć na każdym stanie. Siła wiatru: `WSI`, `WQ`.
+
+## Śryż
+`SRY`, `sryz()`: krążki i kasza lodowa, tylko zimą, smugami z nurtem, kadłub je odsuwa. Rysunek z canvasu na dwóch trójkątach; żadnych wielokątów na wodzie (Jan od razu je widzi).
+
 ## Dno i wiosło
 `slp` to dopuszczalny spadek dna: większość przykos łagodna, miejscami stroma. Na wiośle kreski co 0,5 m od kolców (czerwone co metr) i mokry ślad `MOK`.
 
