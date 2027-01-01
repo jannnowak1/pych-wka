@@ -65,7 +65,7 @@ Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i s
 `lid` to niewidzialna pokrywa na otworze kadłuba (tylko głębia, `renderOrder` -1: po wnętrzu, przed wodą). Dzięki niej tafla nie wchodzi do łodzi także przy przechyle. Przezroczyste rzeczy w łodzi mają `renderOrder` -2. Szot puszcza do `SHM` (2 rad), żagiel może pójść przed maszt.
 
 ## Ręce
-Dłonie robi `python dlonie/dlonie.py` (pole odległości, bez cudzych modeli) do `dane/dlonie.json`: pozy `gruby`, `cienki`, `otwarta`, lewa i prawa przez odbicie (`dlon(poza, 1|-1)`). `ramie()` liczy co klatkę rękaw z łokciem od barku do nadgarstka. Dłoń leży na osi y swojego uchwytu, kciuk w stronę +y.
+Ramię z dłonią to model MakeHuman (zasoby CC0), buduje go `python ramie/ramie.py <makehuman/data> <faktura skóry>` do `dane/ramie.json`: trzy pozy (`gruby`, `cienki`, `otwarta`), drugi kształt z napiętymi mięśniami, rękaw letni (podwinięty) i zimowy. W grze `dlon()` daje tylko uchwyt, a `ramie()` ustawia pięć kości. `ARe` to napięcie mięśni. `nadg()` pilnuje nadgarstka: chwyt odgięty ok. 15 st., na boki kilkanaście stopni, skręt przedramienia do ok. 75 st.; gdy się nie da, przestawia łokieć, potem kładzie drąg skosem w dłoni, na końcu odwraca chwyt. Kąty sprawdzisz w `__pych.kat`. Gdy brakuje zasięgu, wysuwa się bark (`lokiec()`). Nie wracać do rur i rąk z wzorów.
 
 ## Ryby i łowienie
 `RY`: 20 gatunków, które dziś się łowi (bez jesiotra i łososia, życzenie Jana), z wymiarami i okresami z rozporządzenia Dz.U. 2023 poz. 1373. `szansa()` liczy gatunek z głębokości, nurtu, kamieni, pory roku i dnia. `RW` i `rObraz()` rysują rybę kodem, ten sam rysunek jest skórą modelu `rModel()`. `FI.m`: `w` wędka bambusowa z kołowrotkiem o ruchomej szpuli, `s` sum na kwok (seria 3-5 równych uderzeń, potem cisza, przynęta w pół wody, nie zacinać od razu), `n` wybieranie sieci. Drygawica `FI.n`: w nurcie drugi koniec trzyma „kaczor” (beczułka), w wolnej wodzie stoi na kołkach i czeka do rana (`doRana()`). Opis sieci według Bolesława Ślaskiego, „Rybołówstwo i rybołówcy na Wiśle”. Ryb ma być mało: w sieci kilka do kilkunastu, na wędkę branie co 30-75 s w dobrym miejscu.
@@ -95,3 +95,18 @@ Zima to osobna pora roku, przedwiośnie jest bez śniegu. Grzmot przychodzi kilk
 - baty według kroniki budowy, pod żaglami
 - port, domy i Zakątek w jakości łodzi
 - cofki za ostrogą, dno zmieniające się w trakcie rejsu
+
+## Dno: co mówi Jan
+Mapa Deeper od Jana pokazuje tylko trasę, którą pływał z sondą, niebieskie to miejsca niezbadane. **Nie robić wykopanego kanału.** Dno układa `erode()`: plosa i łachy na przemian, między nimi skośne przemiały (`PRZE`, ok. 1,2 m; w nurcie Wisły bywa 0,6-1,3 m), a doły (`DOLY`) są małe: wybój przy końcu ostrogi i pod prawym brzegiem. `RYN` tylko lekko ustawia start nurtu. Przy płaskim piasku płytko, chyba że przykosa.
+
+## Na brzegu i Tigre
+E wysiada i wsiada (`LA`, `laStep()`, `grunt()`, `przesz()`), do wody można wejść do pasa. Tigre (`TG`, `tigre/tigre.py`): duży czarny pies Jana, siwa pierś i łapy, biały koniuszek ogona. W łodzi stoi, siedzi albo leży na dziobie, na brzegu biega za Janem, wywęszy czarny dąb. `tigre/` korzysta z funkcji z `dlonie/dlonie.py`.
+
+## Lewe interesy
+`INT`: czarny dąb i bimber, tylko jako zlecenia. Gra zawsze mówi, że to nielegalne. Żadnych przepisów na bimber. Kasa w `localStorage.pychowka_kasa`.
+
+## Noc
+Osady nie pływają w nocy. `NW` to wędkarz na silniku, który może przeciąć sieć. Gwiazdy z katalogu Hipparcos (`dane/gwiazdy.json`, przez d3-celestial, BSD-3-Clause, © 2015 Olaf Frohn), ustawia je `gwiazdy()` dla 51,2 st. i pory roku, księżyc w pełni stoi naprzeciw słońca. Nie rysować gwiazd losowo.
+
+## Błystka
+Przynęta `w`: spacja zwija, puszczona opada (`blystka()`), biją tylko drapieżniki z `BLY`.
