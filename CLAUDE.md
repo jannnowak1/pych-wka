@@ -68,7 +68,7 @@ Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i s
 Ramię z dłonią to model MakeHuman (zasoby CC0), buduje go `python ramie/ramie.py <makehuman/data> <faktura skóry>` do `dane/ramie.json`: trzy pozy (`gruby`, `cienki`, `otwarta`), drugi kształt z napiętymi mięśniami, rękaw letni (podwinięty) i zimowy. W grze `dlon()` daje tylko uchwyt, a `ramie()` ustawia pięć kości. `ARe` to napięcie mięśni. `nadg()` pilnuje nadgarstka: chwyt odgięty ok. 15 st., na boki kilkanaście stopni, skręt przedramienia do ok. 75 st.; gdy się nie da, przestawia łokieć, potem kładzie drąg skosem w dłoni, na końcu odwraca chwyt. Kąty sprawdzisz w `__pych.kat`. Gdy brakuje zasięgu, wysuwa się bark (`lokiec()`). Nie wracać do rur i rąk z wzorów.
 
 ## Ryby i łowienie
-`RY`: 20 gatunków, które dziś się łowi (bez jesiotra i łososia, życzenie Jana), z wymiarami i okresami z rozporządzenia Dz.U. 2023 poz. 1373. `szansa()` liczy gatunek z głębokości, nurtu, kamieni, pory roku i dnia. `RW` i `rObraz()` rysują rybę kodem, ten sam rysunek jest skórą modelu `rModel()`. `FI.m`: `w` wędka bambusowa z kołowrotkiem o ruchomej szpuli, `s` sum na kwok (seria 3-5 równych uderzeń, potem cisza, przynęta w pół wody, nie zacinać od razu), `n` wybieranie sieci. Drygawica `FI.n`: w nurcie drugi koniec trzyma „kaczor” (beczułka), w wolnej wodzie stoi na kołkach i czeka do rana (`doRana()`). Opis sieci według Bolesława Ślaskiego, „Rybołówstwo i rybołówcy na Wiśle”. Ryb ma być mało: w sieci kilka do kilkunastu, na wędkę branie co 30-75 s w dobrym miejscu.
+`RY`: 20 gatunków, które dziś się łowi (bez jesiotra i łososia, życzenie Jana), z wymiarami i okresami z rozporządzenia Dz.U. 2023 poz. 1373. `szansa()` liczy gatunek z głębokości, nurtu, kamieni, pory roku i dnia. Obrazy i wypukłość 21 gatunków maluje `python ryby_art/ryby.py [gatunek]` do `dane/ryby/` i `dane/ryby.json` (zarys, łuski według liczby na linii bocznej, płetwy z promieni), `rModel()` robi z tego bryłę, `rUg` ją wygina. `FI.m`: `w` wędka bambusowa z kołowrotkiem o ruchomej szpuli, `s` sum na kwok (seria 3-5 równych uderzeń, potem cisza, przynęta w pół wody, nie zacinać od razu), `n` wybieranie sieci. Drygawica `FI.n`: w nurcie drugi koniec trzyma „kaczor” (beczułka), w wolnej wodzie stoi na kołkach i czeka do rana (`doRana()`). Opis sieci według Bolesława Ślaskiego, „Rybołówstwo i rybołówcy na Wiśle”. Ryb ma być mało: w sieci kilka do kilkunastu, na wędkę branie co 30-75 s w dobrym miejscu.
 
 ## Noc i straż
 `PD[4]` to noc przy księżycu (`uNo` w niebie: gwiazdy, księżyc, ciemne chmury). Zlecenie „Nocna dryga”: patrol `PAT` ze szperaczem. W nocy pływa się tylko na pychu (silnik zablokowany). Kłusowanie jest tylko w zleceniach i gra mówi wprost, że to nielegalne.
@@ -134,3 +134,9 @@ B: `wylej()`. Połówka gretingu (`grat`, wycięta z siatki łodzi) idzie na prz
 
 ## Dzienna dryga
 Łatwe, legalne zlecenie bez policji, można na silniku (`FI.dz`).
+
+## Sieć: oczko i pauza
+Jadro ma 70 mm (`OCZ`). `oczko()` liczy, czy ryba tej długości zostaje (obwód ok. 1,25 obwodu oczka), `PLA` to gatunki, które plączą się większe, `WIS` to częstość w Wiśle (najwięcej leszcza, miętus prawie nigdy). Przy każdej rybie gra staje (`siecPokaz()`, `karta()` z wagą i opisem), spacja idzie dalej. W testach `window.auto_ = 1` wyłącza pauzę.
+
+## Czołówka
+O w nocy: 10 s światła, potem 8 s przerwy, policja ją widzi do 110 m (`CZO`, światło liczy `lit()` z `uCp`, `uCd`).
