@@ -110,3 +110,15 @@ Osady nie pływają w nocy. `NW` to wędkarz na silniku, który może przeciąć
 
 ## Błystka
 Przynęta `w`: spacja zwija, puszczona opada (`blystka()`), biją tylko drapieżniki z `BLY`.
+
+## Koniki i przepływanka
+`KO`: koniki łapie się na łące (`KO.c`, wybierana sama: z dala od domów, drzew i drogi), zapas w `localStorage.pychowka_koniki`. Przynęta `k` to przepływanka (`przepl()`): gęsie pióro (`piorko`), spływ do 30 m, kleń bierze dopiero dalej od łodzi, krótkie przytrzymanie prowokuje.
+
+## Wiosło i ręce
+Wewnętrzna ręka trzyma poprzeczkę, zewnętrzna drąg, ręce się nie krzyżują. `zaBurta()` pilnuje, żeby drąg nie przechodził przez kadłub (`KADL`: połowa szerokości łodzi).
+
+## Płoszenie ptaków
+`ploszenie()`: każdy siedzący ptak zrywa się przed człowiekiem, psem i łodzią (odległości w `LOT[..].b`), odlatuje i wraca, gdy jest spokój.
+
+## Sierść Tigre
+`futro()`: 9 warstw włosków nad skórą (na telefonie tylko faktura). Czarny, matowy, połysk mały.

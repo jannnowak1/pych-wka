@@ -102,7 +102,7 @@ def rekaw(od, do, n, zima):  # odległość wzdłuż ręki: 0 łokieć, minus do
         of = .0055 + .006 * np.clip(s / Lb, 0, 1) + fa * (.0022 * np.sin(s * 88 + 2.1 * np.sin(th) + np.sin(2 * th + s * 21)) + .0050 * np.maximum(0, np.sin(s * 37 + 3 * np.cos(th + 1))) ** 3)
         if zima: of += .006 * np.exp(-((s + .09) / .08) ** 2) + np.exp(-(s / .05) ** 2) * .003 * np.sin(s * 190 + np.sin(th)); of = np.where(u < .05, .0035 + .0012 * (u > .008), of)
         elif u < .060: q = u / .056; of = .0006 + 0 * th if j == 0 else .0088 + .0024 * abs(np.sin(q * 9.4 + .5 * np.sin(2 * th))) + .0016 * np.sin(3 * th) - .004 * np.clip((q - .88) / .12, 0, 1)
-        if s > Lb * .62: of = of + (s - Lb * .62) * .10
+        if s > Lb * .62: of = of + (s - Lb * .62) * .02
         p = o + dr * (r0 + of)[:, None]; wy[0].append(p); wy[1].append(dr * (r1 - r0)[:, None]); dd, ii = tr.query(oo + dr * r0[:, None], k=6); w = (Wk1[ii] / (dd[..., None] + 2e-3)).sum(1); w /= w.sum(1, keepdims=True); b_ = np.clip((s / Lb - .80) / .20, 0, 1); w = np.c_[w[:, 0], w[:, 1], w[:, 2] + w[:, 3]] * (1 - b_); w = np.c_[w, np.full(K + 1, b_)]; wy[2].append(w); wy[3].append(np.c_[th / np.pi, np.full(K + 1, s * 5.6)])
     p, m, w, uv = [np.concatenate(q) for q in wy]; i = A([[j * (K + 1) + k, (j + 1) * (K + 1) + k, (j + 1) * (K + 1) + k + 1, j * (K + 1) + k + 1] for j in range(n - 1) for k in range(K)]); return dict(n=len(p), K=K, p=q16(p, S), m=q16(m, .05), w=q8(w), uv=q16(uv, 8), i=ix(i)), p, i
 Lb = np.linalg.norm(sh - el); La = np.linalg.norm(el); res['lato'], RP, RI = rekaw(.045, Lb * 1.0, 46, 0); res['zima'], _, _ = rekaw(-La + .012, Lb * 1.0, 66, 1)
