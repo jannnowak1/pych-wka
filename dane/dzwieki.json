@@ -130,5 +130,23 @@
  "chlust": [
   "dane/dzwieki/chlust1.mp3",
   "dane/dzwieki/chlust2.mp3"
+ ],
+ "kaczka": [
+  "dane/dzwieki/kaczka.mp3"
+ ],
+ "zimorodek": [
+  "dane/dzwieki/zimorodek.mp3"
+ ],
+ "pliszka": [
+  "dane/dzwieki/pliszka.mp3"
+ ],
+ "brodziec": [
+  "dane/dzwieki/brodziec.mp3"
+ ],
+ "bielik": [
+  "dane/dzwieki/bielik.mp3"
+ ],
+ "czapla": [
+  "dane/dzwieki/czapla.mp3"
  ]
 }

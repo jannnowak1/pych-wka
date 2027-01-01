@@ -26,7 +26,7 @@ Metry. x na wschód, z na południe, nurt płynie na północ (-z). Dziób łodz
 `down` prowadzi pióro nad wodą, potem w dół aż do dna (czas zależy od głębokości), dopiero potem `push`, na końcu `lift` wzdłuż drąga. Dłoń siedzi na końcu sztywnego drąga, ruch wygładza sprężyna `D`.
 
 ## Ptaki
-Kadłuby `loft()`, skrzydła `wingP()` z dwóch części, `flapW()`. Kormorany siedzą na opasce, nie na ostrodze (tam są ludzie). Śmieszki nurkują obok łodzi, nigdy do niej (`gSafe`). Śmieszki w szacie jesiennej (biała głowa, plamka za okiem), białogłowe większe z żółtym dziobem; głosy `gullVoice()` rzadko, co kilkanaście-kilkadziesiąt sekund.
+Modele i pióra maluje `python ptaki_art/ptaki.py` do `dane/ptaki.json` i `dane/ptaki.webp` (15 postaci, jeden materiał `PM`). `pG()` daje siatkę, `pSied()` siedzącego z ruchem głowy, `nowePtaki()` pliszkę, brodźca, zimorodka, bielika i krzyżówki. Kormoran siedzi na opasce, nie na ostrodze. Śmieszki nurkują obok łodzi, nigdy do niej (`gSafe`). Ma ich być mało. Głosy: `gullVoice()` i `npGlos()`, rzadko.
 
 ## Zderzenia
 Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy styk z obrysem kadłuba i impuls w punkcie uderzenia (odbicie, obrót, tarcie), `propRock()` sprawdza śrubę. Energia po uderzeniu nie może rosnąć.
@@ -161,3 +161,30 @@ Rozcięty niebieski pojemnik po oleju, 3 l, bez znaku firmowego. Nie przechodzi 
 
 ## Dźwięki brzegu i Tigre
 `hau()`, `warcz()`, `tigreGlos()`: szczeka na osady i dużą rybę, warczy na policję i obcych, po kąpieli się otrzepuje, rzadko. `tlo()` to odgłosy wsi, głośniejsze blisko. Kroki zależą od podłoża (`naPlycie()`).
+
+## Drzewa
+Osiem typów w `DGT`, gałązki i kora z `dane/drzewa*.webp` (`python drzewa_art/drzewa.py`). `zasiej()` nie może zmieniać liczby wywołań `rnd()`, bo przesunie cały świat.
+
+## Opaska i nurt przy niej
+`narzut()` to kanciasty łamany wapień, trawa kępami, wierzby tu i ówdzie, z umiarem. `przyOp()` i `NOP`: przy opasce woda niesie szybciej (4-5 km/h), w kwadratach stoi. `nurt(p)` w shaderze rysuje wiry i zmarszczki. Prawy brzeg to szeroka jasna plaża z lasem (według filmów Jana).
+
+## Chodzenie
+`grunt()` zna też płyty (`twarde()`), więc stopy i łapy się nie zapadają. Po kamieniach (`kamStep()`) idzie się wolniej, Shift grozi potknięciem, mokry kamień jest śliski. Łapy Tigre ustawia `psieLapy()`: stęp na cztery takty, kłus po przekątnej, łapa na ziemi stoi w miejscu.
+
+## Podpowiedzi i atlas
+Na poziomie Nauka każde zlecenie musi prowadzić krok po kroku: `qNext()`/`rqNext()` (panel), `CEL` (strzałka), `PRZ_` (przepis przed startem). Nowe zlecenie dopisać we wszystkich trzech miejscach. Atlas (`wiedza.js`): ryby, ptaki `PTK`, historie `HIS`. Fakty osobno, żart osobno (klasa `zart`).
+
+## Zlecenia na ryby
+Lista `RQ`, złowione w `FI.zlo`.
+
+## Osady
+Łodzie regatowe są tylko w regatach i w „Dniu regat” (`REG`), nigdy w zleceniach.
+
+## Wiatr i żagiel
+„Bezwietrznie” to osobna siła wiatru, zlecenia bez żagla są ciche (`CISZA`). `saBok` trzyma żagiel na burcie i ostrzega przed przerzuceniem. Zwinięty żagiel jest nawinięty na rejkę i stoi pionowo przy maszcie.
+
+## Słaby sprzęt
+`?grafika=mini|lekka|pelna` albo przycisk „Sprzęt”. `MINI` nie ma lustra wody i cieni ruchomych.
+
+## Wiosło
+Jesion (shader w `mo`), nigdy żółta sosna.
