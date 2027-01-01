@@ -64,6 +64,15 @@ Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i s
 ## Woda a wnętrze łodzi
 `lid` to niewidzialna pokrywa na otworze kadłuba (tylko głębia, `renderOrder` -1: po wnętrzu, przed wodą). Dzięki niej tafla nie wchodzi do łodzi także przy przechyle. Przezroczyste rzeczy w łodzi mają `renderOrder` -2. Szot puszcza do `SHM` (2 rad), żagiel może pójść przed maszt.
 
+## Ręce
+Dłonie robi `python dlonie/dlonie.py` (pole odległości, bez cudzych modeli) do `dane/dlonie.json`: pozy `gruby`, `cienki`, `otwarta`, lewa i prawa przez odbicie (`dlon(poza, 1|-1)`). `ramie()` liczy co klatkę rękaw z łokciem od barku do nadgarstka. Dłoń leży na osi y swojego uchwytu, kciuk w stronę +y.
+
+## Ryby i łowienie
+`RY`: 20 gatunków, które dziś się łowi (bez jesiotra i łososia, życzenie Jana), z wymiarami i okresami z rozporządzenia Dz.U. 2023 poz. 1373. `szansa()` liczy gatunek z głębokości, nurtu, kamieni, pory roku i dnia. `RW` i `rObraz()` rysują rybę kodem, ten sam rysunek jest skórą modelu `rModel()`. `FI.m`: `w` wędka bambusowa z kołowrotkiem o ruchomej szpuli, `s` sum na kwok (seria 3-5 równych uderzeń, potem cisza, przynęta w pół wody, nie zacinać od razu), `n` wybieranie sieci. Drygawica `FI.n`: w nurcie drugi koniec trzyma „kaczor” (beczułka), w wolnej wodzie stoi na kołkach i czeka do rana (`doRana()`). Opis sieci według Bolesława Ślaskiego, „Rybołówstwo i rybołówcy na Wiśle”. Ryb ma być mało: w sieci kilka do kilkunastu, na wędkę branie co 30-75 s w dobrym miejscu.
+
+## Noc i straż
+`PD[4]` to noc przy księżycu (`uNo` w niebie: gwiazdy, księżyc, ciemne chmury). Zlecenie „Nocna dryga”: patrol `PAT` ze szperaczem, silnik go ściąga. Kłusowanie jest tylko w zleceniach i gra mówi wprost, że to nielegalne.
+
 ## Dno i wiosło
 `slp` to dopuszczalny spadek dna: większość przykos łagodna, miejscami stroma. Na wiośle kreski co 0,5 m od kolców (czerwone co metr) i mokry ślad `MOK`.
 
