@@ -93,7 +93,7 @@ Zima to osobna pora roku, przedwiośnie jest bez śniegu. Grzmot przychodzi kilk
 
 ## Pomysły na później
 - baty według kroniki budowy, pod żaglami
-- port, domy i Zakątek w jakości łodzi
+- droga dalej na południe, do Kłudzie 72 (ok. 600 m od rozwidlenia, teraz poza mapą)
 - cofki za ostrogą, dno zmieniające się w trakcie rejsu
 
 ## Dno: co mówi Jan
@@ -124,7 +124,7 @@ Wewnętrzna ręka trzyma poprzeczkę, zewnętrzna drąg, ręce się nie krzyżuj
 `futro()`: 9 warstw włosków nad skórą (na telefonie tylko faktura). Czarny, matowy, połysk mały.
 
 ## Policja i epilogi
-Patrol to policja (`polG`): biała łódź z kabiną i silnik **czterosuwowy** (`czterosuw()`), nigdy dźwięk Wietieroka. Gdy szperacz złapie, `dowody()` sprawdza, co jest w łodzi: bez sieci, ryb i skrzynek tylko pouczenie. Inaczej `epiStop()`: trzy wybory (przyznać się, kręcić, uciekać) i epilog zależny od liczby wpadek (`KART`). Każdy kończy się zdaniem, czym to grozi naprawdę.
+Po kontroli policja odpływa (`PAT.spo`), nie znika. Patrol to policja (`polG`): biała łódź z kabiną i silnik **czterosuwowy** (`czterosuw()`), nigdy dźwięk Wietieroka. Gdy szperacz złapie, `dowody()` sprawdza, co jest w łodzi: bez sieci, ryb i skrzynek tylko pouczenie. Inaczej `epiStop()`: trzy wybory (przyznać się, kręcić, uciekać) i epilog zależny od liczby wpadek (`KART`). Każdy kończy się zdaniem, czym to grozi naprawdę.
 
 ## Wylewanie
 B: `wylej()`. Połówka gretingu (`grat`, wycięta z siatki łodzi) idzie na przód, prawa ręka czerpie z zęzy i wylewa za burtę (`WB`, klatki w `wylDraw()`).
@@ -140,3 +140,24 @@ Jadro ma 70 mm (`OCZ`). `oczko()` liczy, czy ryba tej długości zostaje (obwód
 
 ## Czołówka
 O w nocy: 10 s światła, potem 8 s przerwy, policja ją widzi do 110 m (`CZO`, światło liczy `lit()` z `uCp`, `uCd`).
+
+## Wieś
+Układ domów, dróg, kapliczki i wiat według Street View (tylko podgląd). `DS` to domy, `RD` drogi, `KAPL` kapliczka, `WIAT` wiata turystyczna na skarpie. Faktury maluje `python wies_art/tekstury.py` do `dane/wies/`, nic z Google. Siatki są zlewane, nowy dom dokładać przez `dom()`. Okna świecą w nocy.
+
+## Przeszkody
+`PRZQ` to lista tego, przez co nie da się przejść (domy, płoty, wiaty, łodzie, auta). `przesz()` zatrzymuje człowieka, `tigreKrok()` prowadzi psa dookoła, `tigreSkok()` wskakuje do łodzi. Nowy przedmiot na brzegu trzeba tam dopisać.
+
+## Pych według filmu Jana
+Start ok. 25-30° od pionu z dłonią nad głową, koniec ok. 65° z dłonią przy pasie. Pchnięcie ok. 1,4 s, powrót 1,1 s. Dłoń startowa najwyżej 1,76 m, wyżej rękaw zasłania łódź.
+
+## Koniki: pomoc
+Strzałka z odległością (`#konk`) i dźwięk z właściwej strony. `koAnim()`: chwyt, obejrzenie w dłoni, pudełko.
+
+## Wylewka
+Rozcięty niebieski pojemnik po oleju, 3 l, bez znaku firmowego. Nie przechodzi przez maszt ani burty.
+
+## Wybieranie sieci
+`siecRece()`: ręka za ręką, nigdy jak korbą. Karta ryby: płaski rysunek, waga, długość, łacina, jak poznać (`OPR`).
+
+## Dźwięki brzegu i Tigre
+`hau()`, `warcz()`, `tigreGlos()`: szczeka na osady i dużą rybę, warczy na policję i obcych, po kąpieli się otrzepuje, rzadko. `tlo()` to odgłosy wsi, głośniejsze blisko. Kroki zależą od podłoża (`naPlycie()`).

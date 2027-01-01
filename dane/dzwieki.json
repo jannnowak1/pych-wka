@@ -50,5 +50,85 @@
  ],
  "silnik_4": [
   "dane/dzwieki/silnik_4.mp3"
+ ],
+ "hau": [
+  "dane/dzwieki/hau1.mp3",
+  "dane/dzwieki/hau2.mp3",
+  "dane/dzwieki/hau3.mp3",
+  "dane/dzwieki/hau4.mp3",
+  "dane/dzwieki/hau5.mp3",
+  "dane/dzwieki/hau6.mp3"
+ ],
+ "warczy": [
+  "dane/dzwieki/warczy1.mp3",
+  "dane/dzwieki/warczy2.mp3"
+ ],
+ "dyszy": [
+  "dane/dzwieki/dyszy.mp3"
+ ],
+ "otrzepka": [
+  "dane/dzwieki/otrzepka.mp3"
+ ],
+ "konik": [
+  "dane/dzwieki/konik1.mp3",
+  "dane/dzwieki/konik2.mp3",
+  "dane/dzwieki/konik3.mp3",
+  "dane/dzwieki/konik4.mp3"
+ ],
+ "czterosuw": [
+  "dane/dzwieki/czterosuw.mp3"
+ ],
+ "wies_noc": [
+  "dane/dzwieki/wies_noc.mp3"
+ ],
+ "wies_dzien": [
+  "dane/dzwieki/wies_dzien.mp3"
+ ],
+ "trzepie": [
+  "dane/dzwieki/trzepie1.mp3",
+  "dane/dzwieki/trzepie2.mp3",
+  "dane/dzwieki/trzepie3.mp3",
+  "dane/dzwieki/trzepie4.mp3",
+  "dane/dzwieki/trzepie5.mp3"
+ ],
+ "siec": [
+  "dane/dzwieki/siec1.mp3",
+  "dane/dzwieki/siec2.mp3",
+  "dane/dzwieki/siec3.mp3",
+  "dane/dzwieki/siec4.mp3"
+ ],
+ "krok_trawa": [
+  "dane/dzwieki/krok_trawa1.mp3",
+  "dane/dzwieki/krok_trawa2.mp3",
+  "dane/dzwieki/krok_trawa3.mp3",
+  "dane/dzwieki/krok_trawa4.mp3",
+  "dane/dzwieki/krok_trawa5.mp3",
+  "dane/dzwieki/krok_trawa6.mp3"
+ ],
+ "krok_beton": [
+  "dane/dzwieki/krok_beton1.mp3",
+  "dane/dzwieki/krok_beton2.mp3",
+  "dane/dzwieki/krok_beton3.mp3",
+  "dane/dzwieki/krok_beton4.mp3",
+  "dane/dzwieki/krok_beton5.mp3",
+  "dane/dzwieki/krok_beton6.mp3"
+ ],
+ "skrzyp": [
+  "dane/dzwieki/skrzyp1.mp3",
+  "dane/dzwieki/skrzyp2.mp3"
+ ],
+ "lopata": [
+  "dane/dzwieki/lopata.mp3"
+ ],
+ "szklo": [
+  "dane/dzwieki/szklo.mp3"
+ ],
+ "czerpie": [
+  "dane/dzwieki/czerpie1.mp3",
+  "dane/dzwieki/czerpie2.mp3"
+ ],
+ "chlust": [
+  "dane/dzwieki/chlust1.mp3",
+  "dane/dzwieki/chlust2.mp3"
  ]
 }
