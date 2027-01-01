@@ -122,3 +122,15 @@ Wewnętrzna ręka trzyma poprzeczkę, zewnętrzna drąg, ręce się nie krzyżuj
 
 ## Sierść Tigre
 `futro()`: 9 warstw włosków nad skórą (na telefonie tylko faktura). Czarny, matowy, połysk mały.
+
+## Policja i epilogi
+Patrol to policja (`polG`): biała łódź z kabiną i silnik **czterosuwowy** (`czterosuw()`), nigdy dźwięk Wietieroka. Gdy szperacz złapie, `dowody()` sprawdza, co jest w łodzi: bez sieci, ryb i skrzynek tylko pouczenie. Inaczej `epiStop()`: trzy wybory (przyznać się, kręcić, uciekać) i epilog zależny od liczby wpadek (`KART`). Każdy kończy się zdaniem, czym to grozi naprawdę.
+
+## Wylewanie
+B: `wylej()`. Połówka gretingu (`grat`, wycięta z siatki łodzi) idzie na przód, prawa ręka czerpie z zęzy i wylewa za burtę (`WB`, klatki w `wylDraw()`).
+
+## Czarny dąb: animacje
+`kopStep()` to jeden sztych łopatą (8 sztychów odkopuje), `dabDraw()` odsłania pień, sypie hałdy, wiąże liny i turla dąb do wody (`INT.tw` 0-1, 7,5 s).
+
+## Dzienna dryga
+Łatwe, legalne zlecenie bez policji, można na silniku (`FI.dz`).
