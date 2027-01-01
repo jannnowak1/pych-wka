@@ -41,5 +41,14 @@
  ],
  "silnik_gaz": [
   "dane/dzwieki/silnik_gaz.mp3"
+ ],
+ "silnik_2": [
+  "dane/dzwieki/silnik_2.mp3"
+ ],
+ "silnik_3": [
+  "dane/dzwieki/silnik_3.mp3"
+ ],
+ "silnik_4": [
+  "dane/dzwieki/silnik_4.mp3"
  ]
 }

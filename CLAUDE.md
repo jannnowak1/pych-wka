@@ -47,10 +47,13 @@ Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy 
 `loose()`: wylewka i kubek ślizgają się, zderzają z masztem i burtami. Łodzie regatowe kołyszą się z pociągnięć wioseł i fali (`b.q`), z bliska mają pełny kadłub.
 
 ## Dźwięki
-Nagrania z ElevenLabs w `dane/dzwieki/`, spis w `dane/dzwieki.json` (`nazwa: [pliki]`; kilka plików = losowy głos). `loop(nazwa, głośność, tempo)` gra pętle (deszcz, wiatr, rzeka, żagiel, silnik_wolny, silnik_gaz), `smp()` pojedyncze. Gdy pliku brak, gra synteza. Silnik gra z dwóch nagrań: `silnik_wolny` i `silnik_gaz` (nagrany jak przy 5000 obr., 205 wybuchów/s, długość pętli w `PETL`), filtr otwiera się z gazem. Synteza (`engineSound()`) tylko, gdy nagrań brak: Jan uznał ją za zbyt sztuczną. Ma być mały, głośny dwusuw z wysokimi dźwiękami. **Na pełnym gazie idzie równo, bez przerywania.** Wietierok nie ma guzika STOP: gaśnie, gdy manetka zejdzie do oporu (`moOff()`).
+Nagrania z ElevenLabs w `dane/dzwieki/`, spis w `dane/dzwieki.json` (`nazwa: [pliki]`; kilka plików = losowy głos). `loop(nazwa, głośność, tempo)` gra pętle (deszcz, wiatr, rzeka, żagiel, silnik_wolny, silnik_gaz), `smp()` pojedyncze. Gdy pliku brak, gra synteza. Silnik: `silnik_wolny` to nagranie wolnych obrotów, a `silnik_2/3/4/gaz` (2000-5000 obr.) są złożone z pojedynczych wybuchów prawdziwego dwusuwa (`pychowka/dwusuw.py`), długości pętli w `PETL`, przejścia w `moSound()`. Dwusuw to czysty, wysoki ton: stukot i szum brzmią jak diesel. Obroty mają narastać płynnie. Synteza tylko, gdy nagrań brak. **Na pełnym gazie idzie równo, bez przerywania.** Wietierok nie ma guzika STOP: gaśnie, gdy manetka zejdzie do oporu (`moOff()`).
 
 ## Woda i wiatr
 Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i suną zawsze w jedną stronę. Faza liczona jest narastająco: nigdy nie mnożyć czasu przez zmienną prędkość ani kierunek wiatru, bo cała woda zaczyna się bujać. Maszt ugina `mastBend()`. Żagiel układa się na rejce w `mainR()` i nie może jej przenikać; rejka jest stale przywiązana do górnego rogu. M pod żaglem zwija żagiel i przechodzi na silnik.
+
+## Przedmioty na wodzie
+`PLY` i `plywa()`: patyki, gałąź, trzcina, piana, liście, bardzo rzadko butelka i puszka. Niesie je `current()`, obraca różnica prądu na końcach, kadłub je odsuwa. `PLW.n` to najwięcej naraz. Jan: **nie przesadzać**.
 
 ## Dno i wiosło
 `slp` to dopuszczalny spadek dna: większość przykos łagodna, miejscami stroma. Na wiośle kreski co 0,5 m od kolców (czerwone co metr) i mokry ślad `MOK`.
