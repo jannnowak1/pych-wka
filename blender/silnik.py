@@ -49,7 +49,7 @@ cyl((-.06, .19, .07), (-.10, .19, .02), .026, .026, BRASS, 'mot'); cyl((-.10, .1
 cyl((-.07, .215, .03), (-.07, .265, .03), .006, .005, STEEL, 'mot', 8); cyl((-.07, .262, .03), (-.07, .275, .03), .016, .016, BRASS, 'mot', 12); tube([(-.12, .15, .055), (-.15, .14, .02), (-.14, .09, -.03), (-.10, .05, -.06)], .006, GUM, 'mot')
 # koło zamachowe z rowkiem na linkę i nacięciem
 S = [[(cs(e) * r, y, .11 + sn_(e) * r) for e in [i / 40 * tau for i in range(40)]] for y, r in ((.285, .10), (.29, .118), (.303, .118), (.307, .106), (.325, .106), (.329, .118), (.342, .118), (.347, .112), (.347, .05), (.352, .045))]; strip('k', [[(x, y, z - .11) for x, y, z in q] for q in S], g0, ALU, grp='kolo', bevel=0)
-for i in range(8): q = i / 8 * tau; cyl((cs(q) * .083, .346, sn_(q) * .083), (cs(q) * .083, .3485, sn_(q) * .083), .013, .013, BLK, 'kolo', 12, 0)
+for i in range(8): q = i / 8 * tau; cyl((cs(q) * .083, .346, sn_(q) * .083), (cs(q) * .083, .3474, sn_(q) * .083), .0125, .0125, BLK, 'kolo', 18, 0)
 cyl((0, .35, 0), (0, .368, 0), .016, .016, STEEL, 'kolo', 6); bx(.112, .336, 0, .016, .02, .012, BLK, 'kolo', .001)
 for i in range(30): q = i / 30 * tau; cyl((cs(q) * .117, .287, sn_(q) * .117), (cs(q) * .117, .3, sn_(q) * .117), .0045, .0045, ALU, 'kolo', 5, 0)
 # noga, płyta antykawitacyjna, przekładnia, płetwa
@@ -98,10 +98,9 @@ for q in range(14): a_ = q / 14 * tau; bx(-.07 + cs(a_) * .0162, .269, .03 + sn_
 # pompa paliwa z odstojnikiem, opaski na wężykach, króciec
 bx(-.082, .145, .125, .03, .05, .045, ALU, 'mot', .005); cyl((-.098, .145, .125), (-.106, .145, .125), .02, .018, ALU, 'mot', 20); [bolt((-.1, .145 + sn_(q / 4 * tau + .78) * .017, .125 + cs(q / 4 * tau + .78) * .017), (-1, 0, 0), .003) for q in range(4)]
 tube([(-.085, .118, .12), (-.10, .10, .10), (-.115, .125, .075), (-.108, .15, .062)], .005, GUM, 'mot'); clip((-.085, .115, .12), STEEL, .0065); cyl((-.1, .05, -.06), (-.1, .05, -.09), .010, .009, BRASS, 'mot', 12)
-# misa: krawędź ze śrubami, dźwignia biegu z gałką, stacyjka z guzikiem STOP
+# misa: krawędź ze śrubami, dźwignia biegu z gałką (guzika STOP nie ma: gasi się manetką rumpla)
 for q in range(10): a_ = q / 10 * tau; bolt((cs(a_) * .125, .112, .13 + sn_(a_) * .185), (0, 1, 0), .004)
 cyl((.135, .075, .06), (.155, .075, .06), .02, .018, ALU, 'mot', 18); bolt((.155, .075, .06), (1, 0, 0), .006); tube([(.158, .075, .06), (.162, .12, .035), (.164, .165, .012)], .006, STEEL, 'mot', 8); cyl((.164, .165, .012), (.166, .195, 0), .012, .013, BLK, 'mot', 14, .003)
-cyl((.07, .085, -.055), (.07, .085, -.074), .016, .016, BLK, 'mot', 16); cyl((.07, .085, -.074), (.07, .085, -.081), .009, .008, RED, 'mot', 14)
 # noga: kołnierz, amortyzatory gumowe, krzyżak, obejma, wylot wody kontrolnej, wydech, kratka ssąca, śruby przekładni, anoda
 solid([sup(yy, .062, .092, .11, 2.6) for yy in (-.168, -.154)], LEG, 'mot', .002); [bolt((sx * .05, -.154, .11 + sz * .068), (0, 1, 0), .0045) for sx in (-1, 1) for sz in (-1, 1)]
 for s in (-1, 1):
@@ -139,7 +138,7 @@ tube([(-.03, .19, .085), (-.05, .19, .078), (-.068, .19, .06)], .024, ALU, 'mot'
 for y in (.15, .21):
     for k in range(7): bx(.0785 + k * .0032, y, .17, .0016, .05, .052, STEEL, 'mot', 0)
     bx(.118, y, .17, .004, .012, .05, BRASS, 'mot', .001); cyl((.118, y, .195), (.126, y, .195), .004, .004, BRASS, 'mot', 8, 0)
-for q, m in enumerate((BLK, RED, YEL)): tube([(.05 + q * .006, .272, .04), (.074 + q * .004, .255, .05), (.082 + q * .004, .2, .068), (.084 + q * .004, .135, .07), (.078 + q * .004, .1, .02), (.07, .088, -.05)], .0022, m, 'mot', 6)
+for q, m in enumerate((BLK, RED, YEL)): tube([(.05 + q * .006, .272, .04), (.074 + q * .004, .255, .05), (.082 + q * .004, .2, .068), (.084 + q * .004, .135, .07), (.08 + q * .004, .118, .055)], .0022, m, 'mot', 6)
 for p in ((.0865, .2, .068), (.0865, .145, .07)): bx(p[0], p[1], p[2], .018, .005, .009, BLK, 'mot', .001)
 for y in (.145, .225): tube([(.02, y, .335), (.05, y + .035, .352), (.092, y + .045, .31), (.108, y + .02, .235), (.104, y - .01, .2)], .0056, GUM, 'mot', 8); cyl((.02, y, .285), (.02, y, .289), .0125, .0125, STEEL, 'mot', 6); cyl((.02, y, .281), (.02, y, .284), .0155, .0155, COP, 'mot', 14)
 # miedziany przewód paliwa, odstojnik ze szkłem, opaski ślimakowe
@@ -158,14 +157,62 @@ bx(-.0345, -.28, .118, .002, .058, .078, PLT, 'mot', .0006); [cyl((-.0352, -.28 
 for k in range(5): bx(-.0358, -.264 - k * .0085, .116, .0008, .003, .05 - .008 * (k % 3), BLK, 'mot', 0)
 cyl((.036, -.9, .12), (.0425, -.9, .12), .0085, .0085, BRASS, 'mot', 16); bx(.0432, -.9, .12, .001, .002, .012, BLK, 'mot', 0); cyl((-.036, -.915, .09), (-.0425, -.915, .09), .0085, .0085, BRASS, 'mot', 16)
 # koło: żeberka wentylatora pod rantem, znak GMP, nacięcie na węzeł linki
-for i in range(20): q = i / 20 * tau; o_ = bx(cs(q) * .088, .3525, sn_(q) * .088, .02, .007, .0035, ALU, 'kolo', .0008)
+for i in range(24): q = i / 24 * tau; w_ = .0016; solid([[(cs(q) * r_ - sn_(q) * k_ * w_, y_, sn_(q) * r_ + cs(q) * k_ * w_) for r_, k_ in ((.101, -1), (.101, 1), (.113, 1), (.113, -1))] for y_ in (.3465, .3492)], ALU, 'kolo', 0)
 bx(-.112, .3485, 0, .012, .002, .003, RED, 'kolo', 0); cyl((0, .347, 0), (0, .353, 0), .036, .034, STEEL, 'kolo', 30); [bolt((cs(q / 3 * tau) * .026, .353, sn_(q / 3 * tau) * .026), (0, 1, 0), .0045, STEEL, 'kolo') for q in range(3)]
-# czapa: dwa podłużne przetłoczenia, rant, wkręty, zaczepy
-for s in (-1, 1): tube([(s * .06, .405, -.045), (s * .062, .452, .0), (s * .062, .449, .1), (s * .06, .418, .19), (s * .057, .372, .27)], .0075, ORG, 'czapa', 10)
+# czapa: przetłoczenia, rant, wkręty, zaczepy
+for q_ in (-1, 0, 1):  # trzy niskie, proste przetłoczenia na wierzchu
+    S = []
+    for z_ in (-.012, .004, .04, .09, .12, .16, .2, .232, .246): h_ = -.004 if z_ in (-.012, .246) else .0042; y_ = .4492 - .5 * max(0, z_ - .1); x_ = q_ * .05; S.append([(x_ - .0105, y_ - .005, z_), (x_ - .006, y_ + h_, z_), (x_ + .006, y_ + h_, z_), (x_ + .0105, y_ - .005, z_)])
+    solid(S, ORG, 'czapa', .0015)
 solid([sup(.142, .1485, .2115, .13), sup(.149, .1485, .2115, .13)], ORG, 'czapa', .002); [bolt((s * .1465, .19, z), (s, 0, 0), .0045, STEEL, 'czapa') for s in (-1, 1) for z in (.0, .26)]
 # rumpel: zawias z nakrętką, podziałka gazu START, pierścień
 cyl((-.03, .078, -.045), (.03, .078, -.045), .017, .017, LEG, 'rumpel', 18); bolt((.03, .078, -.045), (1, 0, 0), .009, STEEL, 'rumpel'); bolt((-.03, .078, -.045), (-1, 0, 0), .009, STEEL, 'rumpel'); cyl((0, .0985, -.255), (0, .1, -.27), .0225, .0225, ALU, 'rumpel', 24)
 for k in range(5): bx(-.012 + k * .006, .124, -.263, .0012, .0016, .009, BLK if k else RED, 'rumpel', 0)
+# ---------- sterowanie i osprzęt zewnętrzny ----------
+def put(o, m, grp):  # dowolna siatka Blendera do części
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); me = o.data; a = me.attributes.new('sloj', 'FLOAT_VECTOR', 'POINT'); me.attributes.new('los', 'FLOAT', 'POINT'); [setattr(a.data[i], 'vector', v.co) for i, v in enumerate(me.vertices)]; me.materials.clear(); me.materials.append(m); parts[grp].append(o)
+def ball(p, r, m, grp, sg=14): bpy.ops.mesh.primitive_uv_sphere_add(segments=sg, ring_count=sg // 2, radius=r, location=B(*p)); put(bpy.context.object, m, grp)
+def ring(p, R, r, m, grp, ax='y', sg=22):
+    bpy.ops.mesh.primitive_torus_add(major_segments=sg, minor_segments=6, major_radius=R, minor_radius=r, location=B(*p), rotation={'y': (0, 0, 0), 'x': (0, math.pi / 2, 0), 'z': (math.pi / 2, 0, 0)}[ax]); put(bpy.context.object, m, grp)
+def text(t, p, h, u, v, m, grp, d=.0007):  # wypukły napis: u kierunek pisania, v góra liter
+    c = bpy.data.curves.new('t', 'FONT'); c.body = t; c.size = h; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = d; c.resolution_u = 2; o = bpy.data.objects.new('t', c); sc.collection.objects.link(o); U = Vector(B(*u)).normalized(); W = Vector(B(*v)).normalized(); N_ = U.cross(W)
+    from mathutils import Matrix
+    o.matrix_world = Matrix.Translation(Vector(B(*p))) @ Matrix((U, W, N_)).transposed().to_4x4(); bpy.context.view_layer.update(); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.convert(target='MESH'); put(bpy.context.object, m, grp)
+# manetka: pierścień z napisami STOP i START, strzałka na rumplu, karby, korek na końcu
+cyl((0, .101, -.277), (0, .1035, -.292), .0236, .0236, BLK, 'rumpel', 28); cyl((0, .1254, -.463), (0, .1275, -.478), .0225, .019, ALU, 'rumpel', 22); bolt((0, .1275, -.478), (0, .13, -1), .006, BRASS, 'rumpel')
+for t_, a_ in (('STOP', -.95), ('START', 0), ('GAZ', .95)): text(t_, (sn_(a_) * .0238, .1022 + cs(a_) * .0238, -.2845), .0086, (cs(a_), -sn_(a_), 0), (0, .13, -1), YEL if t_ != 'STOP' else RED, 'rumpel')
+solid([[(-.005, y, -.246), (.005, y, -.246), (0, y, -.258)] for y in (.1105, .1122)], RED, 'rumpel', 0)
+for q in range(14): a_ = q / 14 * tau; cyl((cs(a_) * .0196, .1035 + sn_(a_) * .0196, -.296), (cs(a_) * .0198, .1242 + sn_(a_) * .0198, -.455), .0016, .0016, GUM, 'rumpel', 5, 0)
+# linka gazu w pancerzu pod rumplem, obejmy, końcówki
+tube([(.012, .083, -.262), (.014, .072, -.2), (.012, .063, -.12), (.006, .066, -.065), (-.012, .09, -.06)], .0034, BLK, 'rumpel', 8); [ring((0, y_, z_), .0165, .0024, STEEL, 'rumpel', 'z', 18) for y_, z_ in ((.089, -.18), (.0975, -.243))]; cyl((.012, .082, -.255), (.0118, .0835, -.268), .0052, .0052, BRASS, 'rumpel', 6)
+# hamulec skrętu: pokrętło motylkowe z boku zawiasu
+cyl((.032, .078, -.045), (.05, .078, -.045), .006, .006, STEEL, 'rumpel', 10); solid([[(.05, .078 + sy * .007, -.045 + sz * .005) for sy, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(.062, .078 + sy * .018, -.045 + sz * .0022) for sy, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]], BRASS, 'rumpel', .001)
+# zębatka gazu z wycinkiem i krzywka zapłonu przed blokiem
+cyl((.03, .1135, .012), (.03, .1215, .012), .006, .006, STEEL, 'mot', 12)
+S = [[(.03 + cs(q / 48 * tau) * (.021 if q % 4 < 2 else .0178), y_, .012 + sn_(q / 48 * tau) * (.021 if q % 4 < 2 else .0178)) for q in range(48)] for y_ in (.1165, .1205)]; solid(S, BRASS, 'mot', 0); bolt((.03, .1215, .012), (0, 1, 0), .005, STEEL)
+tube([(.03, .119, .03), (.0, .121, .036), (-.05, .15, .034), (-.1, .2, .03)], .002, STEEL, 'mot', 6); ring((.03, .119, .012), .0125, .002, STEEL, 'mot')
+# ssanie: dźwigienka z kulką przy gardzieli, podpis
+tube([(-.118, .214, .004), (-.128, .232, -.002), (-.131, .246, -.006)], .0026, STEEL, 'mot', 7); ball((-.131, .25, -.007), .0074, BLK, 'mot'); cyl((-.112, .207, .006), (-.12, .2165, -.001), .0045, .0045, BRASS, 'mot', 10)
+# wkręt wolnych obrotów ze sprężyną, podkładki na gaźniku
+cyl((-.123, .18, .035), (-.139, .18, .03), .0032, .0032, BRASS, 'mot', 8); [ring((-.1245 - k_ * .0022, .18, .0345 - k_ * .0007), .0042, .0007, STEEL, 'mot', 'x', 10) for k_ in range(5)]; cyl((-.139, .18, .03), (-.1425, .18, .029), .006, .006, BRASS, 'mot', 10)
+# luz na misie: tabliczka BIEG / LUZ przy dźwigni, fartuch gumowy
+bx(.1515, .1, .1, .0016, .03, .05, PLT, 'mot', .0006); text('BIEG', (.1528, .106, .1), .0095, (0, 0, -1), (0, 1, 0), BLK, 'mot', .0004); text('LUZ', (.1528, .094, .1), .0095, (0, 0, -1), (0, 1, 0), BLK, 'mot', .0004); [ring((.157 + k_ * .0014, .079 + k_ * .006, .058 - k_ * .0035), .0125 - k_ * .0022, .0026, GUM, 'mot', 'y', 16) for k_ in range(4)]
+# podpisy odlewane: tabliczka na nodze, numer na bloku
+text('8 KM', (-.0362, -.262, .118), .017, (0, 0, 1), (0, 1, 0), BLK, 'mot', .0005); text('Nr 41 837', (0, .2555, .0348), .0115, (-1, 0, 0), (0, 1, 0), ALU, 'mot', .0009)
+# świece: sześciokąt, prążki izolatora; fajki z kołnierzem
+for y in (.145, .225):
+    for k in range(4): cyl((.02, y, .291 + k * .0034), (.02, y, .2926 + k * .0034), .0092, .0092, PLT, 'mot', 14, 0)
+    ring((.02, y, .31), .0118, .0022, GUM, 'mot', 'z', 16)
+# czapa: uszczelka i klamry z drutu
+ring_ = [sup(.108, .1445, .2075, .13), sup(.116, .1445, .2075, .13)]; solid(ring_, GUM, 'czapa', .002)
+for s in (-1, 1):
+    for z in (.06, .24): tube([(s * .153, .112, z - .009), (s * .158, .126, z - .009), (s * .1575, .142, z - .007), (s * .1575, .142, z + .007), (s * .158, .126, z + .009), (s * .153, .112, z + .009)], .0016, STEEL, 'czapa', 6)
+# śruba: nakrętka z zawleczką, rant piasty
+cyl((0, 0, .098), (0, 0, .11), .0105, .0095, BRASS, 'sruba', 6); tube([(-.014, 0, .104), (.014, 0, .104), (.0175, .003, .104)], .0014, STEEL, 'sruba', 6); ring((0, 0, .004), .0305, .002, STEEL, 'sruba', 'z', 20)
+# noga: pokrywa pompy wody ze śrubami, obejmy cięgna, korki
+solid([sup(y_, .034, .05, .118, 2.6) for y_ in (-.668, -.655)], ALU, 'mot', .002); [bolt((sx * .025, -.655, .118 + sz * .035), (0, 1, 0), .0042) for sx in (-1, 1) for sz in (-1, 1)]
+# zbiornik: napis, korek z łańcuszkiem, obejma węża
+text('BENZYNA + OLEJ', (.0, .105, -.1365), .021, (-1, 0, 0), (0, 1, 0), BLK, 'bak', .0006); [ring((-.06 + k_ * .0062, .2185 + .0014 * (k_ % 2), .03), .0034, .0009, STEEL, 'bak', 'y' if k_ % 2 else 'z', 8) for k_ in range(9)]; ring((.14, .232, .04), .0135, .0022, STEEL, 'bak', 'y', 16)
 # uchwyt: pokrętła z kulkami, ząbkowany talerz
 for s in (-1, 1):
     for q in (-1, 1): bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=.0085, location=B(s * .07 + q * .03, -.08, -.115)); o_ = bpy.context.object; me = o_.data; a_ = me.attributes.new('sloj', 'FLOAT_VECTOR', 'POINT'); q_ = me.attributes.new('los', 'FLOAT', 'POINT'); [setattr(a_.data[i], 'vector', v.co) for i, v in enumerate(me.vertices)]; me.materials.append(STEEL); parts['uchwyt'].append(o_)

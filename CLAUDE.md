@@ -47,10 +47,16 @@ Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy 
 `loose()`: wylewka i kubek ślizgają się, zderzają z masztem i burtami. Łodzie regatowe kołyszą się z pociągnięć wioseł i fali (`b.q`), z bliska mają pełny kadłub.
 
 ## Dźwięki
-Nagrania z ElevenLabs w `dane/dzwieki/`, spis w `dane/dzwieki.json` (`nazwa: [pliki]`; kilka plików = losowy głos). `loop(nazwa, głośność, tempo)` gra pętle (deszcz, wiatr, rzeka, żagiel, silnik_wolny, silnik_gaz), `smp()` pojedyncze. Gdy pliku brak, gra synteza. Silnik ma brzmieć jak stara motorynka: `silnik_wolny` nagrany przy ok. 1000 obr., `silnik_gaz` przy ok. 4170, między nimi płynne przejście w `moSound()`.
+Nagrania z ElevenLabs w `dane/dzwieki/`, spis w `dane/dzwieki.json` (`nazwa: [pliki]`; kilka plików = losowy głos). `loop(nazwa, głośność, tempo)` gra pętle (deszcz, wiatr, rzeka, żagiel, silnik_wolny), `smp()` pojedyncze. Gdy pliku brak, gra synteza. Silnik: na wolnych obrotach nagranie, na gazie synteza (`engineSound()`), głośna i z wysokim dzwonieniem. **Na pełnym gazie idzie równo, bez przerywania.** Wietierok nie ma guzika STOP: gaśnie, gdy manetka zejdzie do oporu (`moOff()`).
+
+## Woda i wiatr
+Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i suną zawsze w jedną stronę. Faza liczona jest narastająco: nigdy nie mnożyć czasu przez zmienną prędkość ani kierunek wiatru, bo cała woda zaczyna się bujać. Maszt ugina `mastBend()`. Żagiel układa się na rejce w `mainR()` i nie może jej przenikać; rejka jest stale przywiązana do górnego rogu. M pod żaglem zwija żagiel i przechodzi na silnik.
+
+## Dno i wiosło
+`slp` to dopuszczalny spadek dna: większość przykos łagodna, miejscami stroma. Na wiośle kreski co 0,5 m od kolców (czerwone co metr) i mokry ślad `MOK`.
 
 ## Zima, burza, rzadkie ptaki
-Zima to osobna pora roku, przedwiośnie jest bez śniegu. Grzmot przychodzi kilka sekund po błysku. Para ostrygojadów na łasze, bocian czarny w oddali, rzadko. Telefon wczytuje lżejszy silnik `dane/tel_silnik*`. Osady składają wiosła, gdy mijają pychówkę (`b.sh`). Rejka przechodzi razem z żaglem i szotem.
+Zima to osobna pora roku, przedwiośnie jest bez śniegu. Grzmot przychodzi kilka sekund po błysku. Para ostrygojadów na łasze, bocian czarny w oddali, rzadko. Telefon wczytuje lżejszy silnik `dane/tel_silnik*`. Osady składają wiosła, gdy mijają pychówkę (`b.sh`); wiosłowanie jedną burtą skręca łódź (`b.yr`). Sternik stoi bokiem do drążka, obie dłonie na nim. Kubek jest aluminiowy i opiera się o ucho. Rejka przechodzi razem z żaglem i szotem.
 
 ## Schematy napraw
 `fixArt(zakładka, krok)` rysuje SVG, części przesuwają się z krokami naprawy.
