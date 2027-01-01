@@ -46,6 +46,12 @@ Kamienie ostrogi i opaski trafiają do `ROCKS` razem z siatką. `rocks()` liczy 
 ## Wnętrze łodzi i łodzie regatowe
 `loose()`: wylewka i kubek ślizgają się, zderzają z masztem i burtami. Łodzie regatowe kołyszą się z pociągnięć wioseł i fali (`b.q`), z bliska mają pełny kadłub.
 
+## Dźwięki
+Nagrania z ElevenLabs w `dane/dzwieki/`, spis w `dane/dzwieki.json` (`nazwa: [pliki]`; kilka plików = losowy głos). `loop(nazwa, głośność, tempo)` gra pętle (deszcz, wiatr, rzeka, żagiel, silnik_wolny, silnik_gaz), `smp()` pojedyncze. Gdy pliku brak, gra synteza. Silnik ma brzmieć jak stara motorynka: `silnik_wolny` nagrany przy ok. 1000 obr., `silnik_gaz` przy ok. 4170, między nimi płynne przejście w `moSound()`.
+
+## Zima, burza, rzadkie ptaki
+Zima to osobna pora roku, przedwiośnie jest bez śniegu. Grzmot przychodzi kilka sekund po błysku. Para ostrygojadów na łasze, bocian czarny w oddali, rzadko. Telefon wczytuje lżejszy silnik `dane/tel_silnik*`. Osady składają wiosła, gdy mijają pychówkę (`b.sh`). Rejka przechodzi razem z żaglem i szotem.
+
 ## Schematy napraw
 `fixArt(zakładka, krok)` rysuje SVG, części przesuwają się z krokami naprawy.
 

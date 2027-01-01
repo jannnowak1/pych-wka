@@ -7,6 +7,17 @@ parts = {k: [] for k in ('mot', 'czapa', 'kolo', 'sruba', 'rumpel', 'bak', 'uchw
 def paint(name, c, chip, bump=.12):
     m = wood(name, [c, c, c, c, chip], .12, bump, .55); return m
 ORG = paint('oranz', '#cf7415', '#a08a6a'); LEG = paint('noga', '#1c628f', '#8fa3ad'); ALU = paint('alu', '#85888a', '#c2c5c6', .3); STEEL = paint('stal', '#4b4d4f', '#8f9294', .3); BLK = paint('czarny', '#17181a', '#3c3e40'); BRASS = paint('mosiadz', '#8a6a2e', '#c39a4c'); RED = paint('czerwony', '#8f2418', '#a88878'); GUM = paint('guma', '#1d1c1b', '#33312f')
+COP = paint('miedz', '#8a4f2c', '#c98a5a'); GLS = paint('szklo', '#a9a06a', '#d6d0a8'); PLT = paint('tabliczka', '#b8b9b4', '#e4e4de', .05); YEL = paint('zolty', '#b8902a', '#d8b860')
+def wear(m, lo, hi, tone, grime):
+    nt = m.node_tree; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); L = bs.inputs['Base Color'].links; src = L[0].from_socket if L else None
+    if src is None: return
+    N = nt.nodes.new; ge = N('ShaderNodeNewGeometry'); bv = N('ShaderNodeBevel'); bv.samples = 8; bv.inputs['Radius'].default_value = .0035; dt = N('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; nt.links.new(ge.outputs['True Normal'], dt.inputs[0]); nt.links.new(bv.outputs[0], dt.inputs[1]); mr = N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = .985; mr.inputs['From Max'].default_value = .9; nt.links.new(dt.outputs['Value'], mr.inputs['Value'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 38; nz.inputs['Detail'].default_value = 7; r2 = N('ShaderNodeMapRange'); r2.inputs['From Min'].default_value = .42; r2.inputs['From Max'].default_value = .6; nt.links.new(nz.outputs[0], r2.inputs['Value'])
+    mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; nt.links.new(mr.outputs[0], mu.inputs[0]); nt.links.new(r2.outputs[0], mu.inputs[1])
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*tone, 1); cin = [i for i in mx.inputs if i.type == 'RGBA']; nt.links.new(mu.outputs[0], mx.inputs[0]); nt.links.new(src, cin[0]); cin[1].default_value = (*tone, 1); o1 = [o for o in mx.outputs if o.type == 'RGBA'][0]
+    ao = N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .03; n3 = N('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 11; n3.inputs['Detail'].default_value = 6; ad = N('ShaderNodeMath'); ad.operation = 'ADD'; nt.links.new(ao.outputs['AO'], ad.inputs[0]); nt.links.new(n3.outputs[0], ad.inputs[1]); r3 = N('ShaderNodeMapRange'); r3.inputs['From Min'].default_value = .75; r3.inputs['From Max'].default_value = 1.38; r3.inputs['To Min'].default_value = grime; r3.inputs['To Max'].default_value = 0; nt.links.new(ad.outputs[0], r3.inputs['Value'])
+    m2 = N('ShaderNodeMix'); m2.data_type = 'RGBA'; c2 = [i for i in m2.inputs if i.type == 'RGBA']; nt.links.new(r3.outputs[0], m2.inputs[0]); nt.links.new(o1, c2[0]); c2[1].default_value = (.028, .02, .012, 1); nt.links.new([o for o in m2.outputs if o.type == 'RGBA'][0], bs.inputs['Base Color'])
+for m, tn, gr in ((ORG, (.42, .37, .3), .5), (LEG, (.45, .47, .48), .7), (ALU, (.62, .62, .6), .85), (STEEL, (.5, .48, .45), .8), (BRASS, (.72, .58, .3), .75), (COP, (.8, .5, .3), .6), (PLT, (.8, .8, .78), .5)): wear(m, .515, .58, tn, gr)
 g0 = lambda v, i: (v[0], v[1], v[2]); cs, sn_, tau = math.cos, math.sin, math.tau
 def sup(y, a, b, cz=0, p=3.2, n=28, cx=0):  # zaokrąglony prostokąt w płaszczyźnie xz
     r = []
@@ -52,8 +63,8 @@ solid(S, LEG, 'mot', 0); solid([[(-.006, y, a), (.006, y, a), (.005, y, b), (-.0
 cyl((0, 0, 0), (0, 0, .065), .031, .026, ALU, 'sruba', 18); cyl((0, 0, .065), (0, 0, .10), .022, .010, BLK, 'sruba', 14); cyl((-.036, 0, .045), (.036, 0, .045), .0035, .0035, STEEL, 'sruba', 8, 0)
 for b in range(3):
     S = []
-    for k in range(8):
-        u = k / 7; r = .024 + .086 * u; w = .036 * math.sin(math.pi * min(1, .28 + u * .68)) ** .6 + .004; pt = math.atan2(.17, tau * r); q0 = b / 3 * tau + .15 * u; ring = []
+    for k in range(15):
+        u = k / 14; r = .024 + .086 * u; w = .036 * math.sin(math.pi * min(1, .28 + u * .68)) ** .6 + .004; pt = math.atan2(.17, tau * r); q0 = b / 3 * tau + .15 * u; ring = []
         for sx, th in ((-1, 1), (0, 1), (1, 1), (1, -1), (0, -1), (-1, -1)): t = sx * w; dz = t * math.sin(pt) + th * .0022 * (1 if sx == 0 else .5); dq = t * cs(pt) / r; ring.append((cs(q0 + dq) * r, sn_(q0 + dq) * r, .032 + dz))
         S.append(ring)
     solid(S, ALU, 'sruba', 0)
@@ -111,12 +122,63 @@ cyl((-.088, -.111, .06), (.088, -.111, .06), .005, .005, STEEL, 'uchwyt', 10); t
 # zbiornik: przetłoczenia, wlew z odpowietrznikiem, złączka, pas
 for y in (.06, .15): solid([sup(y - .006, .2035, .1385, 0, 4.5), sup(y + .006, .2035, .1385, 0, 4.5)], ORG, 'bak', .003)
 cyl((-.1, .24, 0), (-.1, .247, 0), .012, .01, STEEL, 'bak', 12); [bx(-.1 + cs(q / 12 * tau) * .035, .226, sn_(q / 12 * tau) * .035, .004, .022, .004, BLK, 'bak', 0) for q in range(12)]; cyl((.14, .205, .04), (.14, .24, .04), .012, .01, BRASS, 'bak', 12); cyl((.14, .205, .04), (.14, .212, .04), .02, .02, STEEL, 'bak', 6)
+# ---------- odlewy, żebra, przewody: wygląd używanego silnika ----------
+bx(0, .19, .073, .146, .172, .014, ALU, 'mot', .003); [bolt((sx * .066, y, .066), (0, 0, -1), .005) for sx in (-1, 1) for y in (.115, .165, .215, .265)]
+for y in (.145, .225): cyl((0, y, .12), (0, y, .245), .0715, .0715, ALU, 'mot', 28, .002)
+for y in (.145, .225):
+    for k in range(6): cyl((0, y, .145 + k * .016), (0, y, .149 + k * .016), .079, .079, ALU, 'mot', 28, .0008)
+solid([sup(y, .062, .010, .262, 3.4) for y in (.098, .102, .272, .276)], ALU, 'mot', .003); [bx(0, y, .276, .085, .005, .006, ALU, 'mot', .001) for y in (.165, .185, .205)]
+[bx(-.045 + k * .0225, .19, .0435, .005, .125, .007, ALU, 'mot', .0015) for k in range(5)]; bx(0, .262, .0435, .1, .012, .006, ALU, 'mot', .0015); bx(0, .118, .0435, .1, .012, .006, ALU, 'mot', .0015)
+# pokrywa wydechu z żebrami po lewej, płaszcz wodny
+bx(-.083, .205, .2, .010, .125, .075, ALU, 'mot', .003)
+for k in range(4): bx(-.0895, .162 + k * .028, .2, .004, .006, .06, ALU, 'mot', .001)
+[bolt((-.088, .205 + sy * .054, .2 + sz * .03), (-1, 0, 0), .0042) for sy in (-1, 1) for sz in (-1, 1)]
+# kolektor ssący: wygięta rura z kołnierzem
+tube([(-.03, .19, .085), (-.05, .19, .078), (-.068, .19, .06)], .024, ALU, 'mot', 18); cyl((-.058, .19, .074), (-.065, .19, .065), .031, .031, ALU, 'mot', 20)
+# cewki: blaszki rdzenia, zaciski; wiązka przewodów z opaskami
+for y in (.15, .21):
+    for k in range(7): bx(.0785 + k * .0032, y, .17, .0016, .05, .052, STEEL, 'mot', 0)
+    bx(.118, y, .17, .004, .012, .05, BRASS, 'mot', .001); cyl((.118, y, .195), (.126, y, .195), .004, .004, BRASS, 'mot', 8, 0)
+for q, m in enumerate((BLK, RED, YEL)): tube([(.05 + q * .006, .272, .04), (.074 + q * .004, .255, .05), (.082 + q * .004, .2, .068), (.084 + q * .004, .135, .07), (.078 + q * .004, .1, .02), (.07, .088, -.05)], .0022, m, 'mot', 6)
+for p in ((.0865, .2, .068), (.0865, .145, .07)): bx(p[0], p[1], p[2], .018, .005, .009, BLK, 'mot', .001)
+for y in (.145, .225): tube([(.02, y, .335), (.05, y + .035, .352), (.092, y + .045, .31), (.108, y + .02, .235), (.104, y - .01, .2)], .0056, GUM, 'mot', 8); cyl((.02, y, .285), (.02, y, .289), .0125, .0125, STEEL, 'mot', 6); cyl((.02, y, .281), (.02, y, .284), .0155, .0155, COP, 'mot', 14)
+# miedziany przewód paliwa, odstojnik ze szkłem, opaski ślimakowe
+tube([(-.098, .135, .118), (-.118, .122, .108), (-.124, .105, .098)], .0035, COP, 'mot', 8); cyl((-.124, .072, .098), (-.124, .1, .098), .0155, .0165, GLS, 'mot', 20); cyl((-.124, .1, .098), (-.124, .109, .098), .0185, .0175, ALU, 'mot', 20); cyl((-.124, .066, .098), (-.124, .072, .098), .006, .006, BRASS, 'mot', 6); tube([(-.143, .094, .098), (-.144, .068, .098), (-.124, .063, .098), (-.104, .068, .098), (-.105, .094, .098)], .0016, STEEL, 'mot', 5); tube([(-.124, .11, .098), (-.13, .13, .08), (-.118, .16, .064)], .0035, COP, 'mot', 8)
+# linka gazu z rumpla, cięgno zapłonu, sprężynka
+tube([(-.012, .09, -.1), (-.05, .1, -.06), (-.09, .15, -.02), (-.092, .215, .02), (-.085, .223, .042)], .0035, BLK, 'mot', 7); cyl((-.092, .2, .012), (-.092, .215, .02), .0055, .0055, STEEL, 'mot', 8)
+for k in range(9): a_ = k / 9; cyl((-.108, .222 + a_ * .03, .05), (-.108, .2235 + a_ * .03, .05), .0045, .0045, STEEL, 'mot', 8, 0)
+# misa: żebra odlewu i próg pod czapę, zawiasy zatrzasków
+for q in range(22): a_ = q / 22 * tau; x_ = math.copysign(abs(cs(a_)) ** .62, cs(a_)); z_ = math.copysign(abs(sn_(a_)) ** .62, sn_(a_)); solid([[(x_ * r1 - .003 * sn_(a_), y, .125 + z_ * r2 + .003 * cs(a_)), (x_ * r1 + .003 * sn_(a_), y, .125 + z_ * r2 - .003 * cs(a_)), (x_ * (r1 + .006) + .003 * sn_(a_), y, .125 + z_ * (r2 + .006) - .003 * cs(a_)), (x_ * (r1 + .006) - .003 * sn_(a_), y, .125 + z_ * (r2 + .006) + .003 * cs(a_))] for y, r1, r2 in ((.034, .1, .15), (.07, .134, .194), (.104, .141, .203))], LEG, 'mot', 0)
+# noga: żebra wzmacniające, szew odlewu, cięgno biegów, tabliczka znamionowa z nitami, korek oleju
+for s in (-1, 1):
+    bx(s * .012, -.33, .172, .005, .3, .016, LEG, 'mot', .002); bx(s * .02, -.55, .06, .005, .2, .014, LEG, 'mot', .002)
+    for y in (-.2, -.64): bx(s * .03, y, .115, .007, .01, .1, LEG, 'mot', .002)
+bx(0, -.42, .179, .003, .5, .004, LEG, 'mot', 0); cyl((.036, .02, .075), (.033, -.69, .078), .0032, .0032, STEEL, 'mot', 8, 0); [bx(.035, y, .077, .012, .012, .014, BRASS, 'mot', .002) for y in (-.08, -.36, -.66)]
+bx(-.0345, -.28, .118, .002, .058, .078, PLT, 'mot', .0006); [cyl((-.0352, -.28 + sy * .024, .118 + sz * .034), (-.0375, -.28 + sy * .024, .118 + sz * .034), .0026, .002, BRASS, 'mot', 8, 0) for sy in (-1, 1) for sz in (-1, 1)]
+for k in range(5): bx(-.0358, -.264 - k * .0085, .116, .0008, .003, .05 - .008 * (k % 3), BLK, 'mot', 0)
+cyl((.036, -.9, .12), (.0425, -.9, .12), .0085, .0085, BRASS, 'mot', 16); bx(.0432, -.9, .12, .001, .002, .012, BLK, 'mot', 0); cyl((-.036, -.915, .09), (-.0425, -.915, .09), .0085, .0085, BRASS, 'mot', 16)
+# koło: żeberka wentylatora pod rantem, znak GMP, nacięcie na węzeł linki
+for i in range(20): q = i / 20 * tau; o_ = bx(cs(q) * .088, .3525, sn_(q) * .088, .02, .007, .0035, ALU, 'kolo', .0008)
+bx(-.112, .3485, 0, .012, .002, .003, RED, 'kolo', 0); cyl((0, .347, 0), (0, .353, 0), .036, .034, STEEL, 'kolo', 30); [bolt((cs(q / 3 * tau) * .026, .353, sn_(q / 3 * tau) * .026), (0, 1, 0), .0045, STEEL, 'kolo') for q in range(3)]
+# czapa: dwa podłużne przetłoczenia, rant, wkręty, zaczepy
+for s in (-1, 1): tube([(s * .06, .405, -.045), (s * .062, .452, .0), (s * .062, .449, .1), (s * .06, .418, .19), (s * .057, .372, .27)], .0075, ORG, 'czapa', 10)
+solid([sup(.142, .1485, .2115, .13), sup(.149, .1485, .2115, .13)], ORG, 'czapa', .002); [bolt((s * .1465, .19, z), (s, 0, 0), .0045, STEEL, 'czapa') for s in (-1, 1) for z in (.0, .26)]
+# rumpel: zawias z nakrętką, podziałka gazu START, pierścień
+cyl((-.03, .078, -.045), (.03, .078, -.045), .017, .017, LEG, 'rumpel', 18); bolt((.03, .078, -.045), (1, 0, 0), .009, STEEL, 'rumpel'); bolt((-.03, .078, -.045), (-1, 0, 0), .009, STEEL, 'rumpel'); cyl((0, .0985, -.255), (0, .1, -.27), .0225, .0225, ALU, 'rumpel', 24)
+for k in range(5): bx(-.012 + k * .006, .124, -.263, .0012, .0016, .009, BLK if k else RED, 'rumpel', 0)
+# uchwyt: pokrętła z kulkami, ząbkowany talerz
+for s in (-1, 1):
+    for q in (-1, 1): bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, radius=.0085, location=B(s * .07 + q * .03, -.08, -.115)); o_ = bpy.context.object; me = o_.data; a_ = me.attributes.new('sloj', 'FLOAT_VECTOR', 'POINT'); q_ = me.attributes.new('los', 'FLOAT', 'POINT'); [setattr(a_.data[i], 'vector', v.co) for i, v in enumerate(me.vertices)]; me.materials.append(STEEL); parts['uchwyt'].append(o_)
+# zbiornik: wskaźnik paliwa, tłoczona krata, pasek
+cyl((.04, .213, 0), (.04, .2185, 0), .026, .025, STEEL, 'bak', 24); cyl((.04, .2185, 0), (.04, .2195, 0), .021, .021, PLT, 'bak', 24); bx(.046, .2202, 0, .024, .0008, .002, RED, 'bak', 0)
+for s in (-1, 1):
+    for q in (-1, 1): solid([[(s * .03 * a + q * .09, y, s * (.139 + d)) for a, y in ((-1.9, .075), (1.9, .075), (1.9, .135), (-1.9, .135))] for d in (-.004, .003)][::s], ORG, 'bak', .002)
 # rumpel z manetką gazu, w stronę dziobu
 tube([(.0, .075, -.03), (0, .085, -.14), (0, .10, -.28)], .013, LEG, 'rumpel', 10); cyl((0, .10, -.27), (0, .125, -.46), .019, .0195, GUM, 'rumpel', 16); cyl((0, .125, -.46), (0, .1262, -.47), .021, .018, GUM, 'rumpel', 16)
 for k in range(7): cyl((0, .1025 + k * .0032, -.29 - k * .024), (0, .1033 + k * .0032, -.296 - k * .024), .0212, .0212, GUM, 'rumpel', 16, 0)
 # zbiornik
 solid([[(x, y, z) for x, y, z in sup(y, a, b, 0, 4.5)] for y, a, b in ((0, .19, .125), (.02, .2, .135), (.19, .2, .135), (.215, .185, .12))], ORG, 'bak', .006); cyl((-.1, .21, 0), (-.1, .24, 0), .035, .035, BLK, 'bak', 16); tube([(-.05, .28, 0), (-.05, .285, 0), (0, .29, 0), (.05, .285, 0), (.05, .22, 0)], .008, STEEL, 'bak'); tube([(-.05, .285, 0), (-.05, .21, 0)], .008, STEEL, 'bak')
-A = SRC[SRC.index('# ---------- wspólny atlas'):SRC.index('# podgląd')]; A = A.replace("{'boat': (0, 0, 0), 'oar': (4, 0, 0), 'h0': (6, 0, 0), 'h1': (7, 0, 0), 'rk': (8, 0, 0)}[g]", "(2 * list(obs).index(g), 0, 0)").replace("obs['boat']", "obs['mot']").replace("'lodz_", "'silnik_").replace('lodz.json', 'silnik.json').replace('distance = .5', 'distance = .25'); SIZE = 1024; assert '(4, 0, 0)' not in A; exec(A)
+A = SRC[SRC.index('# ---------- wspólny atlas'):SRC.index('# podgląd')]; A = A.replace("{'boat': (0, 0, 0), 'oar': (4, 0, 0), 'h0': (6, 0, 0), 'h1': (7, 0, 0), 'rk': (8, 0, 0)}[g]", "(2 * list(obs).index(g), 0, 0)").replace("obs['boat']", "obs['mot']").replace("'lodz_", "'silnik_").replace('lodz.json', 'silnik.json').replace('distance = .5', 'distance = .25'); SIZE = 2048 if 'pelny' in sys.argv else 1024; assert '(4, 0, 0)' not in A; exec(A)
 for g, o in obs.items(): o.location = {'kolo': (0, -.11, 0), 'sruba': (0, -.24, -.9), 'bak': (-.55, .1, -.8), 'czapa': (.42, -.1, -.35)}.get(g, (0, 0, 0)); o.select_set(False)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 40; q = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); q.data.energy = 4; q.rotation_euler = (.8, .2, -.6); sc.collection.objects.link(q); sc.world.color = (.4, .46, .52); sc.cycles.samples = 40; sc.render.resolution_x = 900; sc.render.resolution_y = 700; sc.view_settings.view_transform = 'Standard'
 for n, (p, t) in enumerate((((-1.3, 1.5, .5), (0, -.1, -.3)), ((-.55, .55, .62), (-.02, -.1, .2)), ((.75, -1.15, .1), (0, -.1, -.35)))): cam.location = p; cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); sc.render.filepath = os.path.join(HERE, f'm{n}.png'); bpy.ops.render.render(write_still=True)

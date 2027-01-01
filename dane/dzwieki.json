@@ -1,0 +1,45 @@
+{
+ "deszcz": [
+  "dane/dzwieki/deszcz.mp3"
+ ],
+ "wiatr": [
+  "dane/dzwieki/wiatr.mp3"
+ ],
+ "rzeka": [
+  "dane/dzwieki/rzeka.mp3"
+ ],
+ "zagiel": [
+  "dane/dzwieki/zagiel.mp3"
+ ],
+ "silnik_wolny": [
+  "dane/dzwieki/silnik_wolny.mp3"
+ ],
+ "silnik_gaz": [
+  "dane/dzwieki/silnik_gaz.mp3"
+ ],
+ "grzmot": [
+  "dane/dzwieki/grzmot.mp3"
+ ],
+ "wioslo": [
+  "dane/dzwieki/wioslo.mp3"
+ ],
+ "ryba": [
+  "dane/dzwieki/ryba.mp3"
+ ],
+ "smieszka": [
+  "dane/dzwieki/smieszka1.mp3",
+  "dane/dzwieki/smieszka2.mp3"
+ ],
+ "bialoglowa": [
+  "dane/dzwieki/bialoglowa1.mp3",
+  "dane/dzwieki/bialoglowa2.mp3"
+ ],
+ "zurawie": [
+  "dane/dzwieki/zurawie1.mp3",
+  "dane/dzwieki/zurawie2.mp3"
+ ],
+ "ostrygojad": [
+  "dane/dzwieki/ostrygojad1.mp3",
+  "dane/dzwieki/ostrygojad2.mp3"
+ ]
+}
