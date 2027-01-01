@@ -61,6 +61,9 @@ Fale (`wind()` w shaderze, `falStep()` w JS) mają grzbiety w poprzek wiatru i s
 ## Śryż
 `SRY`, `sryz()`: krążki i kasza lodowa, tylko zimą, smugami z nurtem, kadłub je odsuwa. Rysunek z canvasu na dwóch trójkątach; żadnych wielokątów na wodzie (Jan od razu je widzi).
 
+## Woda a wnętrze łodzi
+`lid` to niewidzialna pokrywa na otworze kadłuba (tylko głębia, `renderOrder` -1: po wnętrzu, przed wodą). Dzięki niej tafla nie wchodzi do łodzi także przy przechyle. Przezroczyste rzeczy w łodzi mają `renderOrder` -2. Szot puszcza do `SHM` (2 rad), żagiel może pójść przed maszt.
+
 ## Dno i wiosło
 `slp` to dopuszczalny spadek dna: większość przykos łagodna, miejscami stroma. Na wiośle kreski co 0,5 m od kolców (czerwone co metr) i mokry ślad `MOK`.
 
