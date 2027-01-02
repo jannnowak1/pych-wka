@@ -221,3 +221,9 @@ Po wyjściu z łodzi `brzegUI()` chowa przyciski łodzi i pokazuje gałkę (`GA`
 
 ## Ułożenie pióra
 Jan: przy pychu pióro stoi **wzdłuż burty**, dopiero na ruma **w poprzek**. Pilnuje tego `PIO` (obrót drąga wokół osi, płynnie), poprzeczka obraca się razem z piórem. Kontrola mierzy oba kąty.
+
+## Ciało przy wiośle
+`cialo()` skręca tułów i podaje go za dłonią (`CIA`), a dłoń z drąga przesuwa się bliżej ciała. Ramię ma mieć ok. 30-40 cm; gdy rośnie, popraw postawę, nie rozciągaj ręki.
+
+## Łowienie: metody i skrzynka
+`lowienie.js`. Metody `MET` (`FI.met`): `p` przepływanka z gęsim piórem, `g` gruntówka z ciężarkiem i dzwonkiem, `z` żywiec, `w` błystka, `s` sum na kwok. Przynęty `PNE`, upodobania ryb w `RY[..].pr`. Menu z obrazkami: `skrzyn()` (L, w trakcie Q), rysunki SVG własne w `PNR`. Rzut: `rzutMoc()`, `rzutPusc()`. Branie: najpierw skubnięcia (`q.sk`, czas ujemny), potem wzięcie. Hol: `holW()` liczy napięcie w kg (żyłka jako sprężyna, szpula z hamulcem `FI.ham`, masa i siła ryby), stany `FI.stan`: ucieczka, na ciebie, muruje, trzepie, skok, opor, odpoczynek. Testy: `low.mjs` (automat na 6 zestawach), `lowt.mjs [pion]` (telefon).
