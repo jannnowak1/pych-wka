@@ -215,3 +215,6 @@ C: kula tonie 0,55 m/s, nurt ją znosi (`netaZnos()`), zapach ciągnie się z pr
 
 ## Telefon na brzegu
 Po wyjściu z łodzi `brzegUI()` chowa przyciski łodzi i pokazuje gałkę (`GA`, lewy kciuk, płynna prędkość), „Biegnij” i duży przycisk akcji (`#ta`: do łodzi, łap konika, kop, weź skrzynkę). Prawy kciuk rozgląda się. Palce są rozróżniane po `pointerId`. Test prawdziwym dotykiem: `testy/kontrola/telb.mjs [pion]`.
+
+## Cuma i kotwica
+`KT` (`t`: '' wolna, 'c' cuma, 'k' kotwica), fizyka w `kotStep()`, rysunek i ręce w `kotDraw()`, klawisz U i przycisk. Kotwica trzyma za dziób, więc łódź sama staje pod prąd; lina to ok. 4 głębokości (5-24 m), krótsza orze dno, między kamieniami trzyma mocniej i trudniej puszcza. Cuma trzyma za rufę przy paliku. Wolne pływanie i zlecenia z portu zaczynają się na brzegu (`naBrzegStart()`), wysiadając łódź cumuje się sama. Nie dotyczy regat, żagla i dziennej drygi. Testy, które mają zacząć w łodzi, ustawiają `window.wLodzi_ = 1`. Testy: `kot.mjs`, na telefonie `telk.mjs [pion]`. Załogi osad (`ZAL`) muszą być niewidoczne razem z łodziami, inaczej stoją w punkcie (0,0) na środku rzeki.

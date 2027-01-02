@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'; import fs from 'fs';
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
 const p = await b.newPage({ viewport: { width: 200, height: 120 } }); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall/.test(m.text()) && console.log(m.text().slice(0, 900))); p.on('pageerror', e => { console.log('ERR', e.message, e.stack?.slice(0, 300)); setTimeout(() => process.exit(1), 300); });
-await p.addInitScript(() => { try { localStorage.pychowka_dno = '{"seed":3333}' } catch { } });
+await p.addInitScript(() => { window.wLodzi_ = 1; try { localStorage.pychowka_dno = '{"seed":3333}' } catch { } });
 await p.route('**/three.module.min.js', r => r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync('node_modules/three/build/three.module.min.js') })); await p.route('**/fonts.googleapis.com/**', r => r.abort());
 await p.route('http://t.local/**', r => { const u = new URL(r.request().url()).pathname; r.fulfill(u === '/' ? { contentType: 'text/html', body: fs.readFileSync('index.html') } : { contentType: u.endsWith('.mp3') ? 'audio/mpeg' : u.endsWith('.js') ? 'text/javascript' : u.endsWith('webp') ? 'image/webp' : 'application/json', body: fs.readFileSync('.' + u) }); });
 await p.goto('http://t.local/?grafika=mini'); await p.waitForFunction(() => window.__pych, null, { timeout: 120000 }); await p.evaluate(()=>{window.LG={};const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){const d=this.buffer?.duration?.toFixed(2);LG[d]=(LG[d]||0)+1;return o.apply(this,a)}});await p.evaluate(()=>document.getElementById('go').click());
@@ -28,5 +28,5 @@ await zb('kwok',"P.reset();P.G.on=true;P.G.p.set(-46,0,26);P.fiStart('s');go(1);
 await zb('silnik',"P.startQuest(0);go(6)");
 await zb('żagiel',"P.startQuest(6);go(8)");
 await zb('wylewka',pl+"P.SA.water=.06;P.wylej();go(6)");
-await zb('sieć',"P.reset();P.G.on=true;P.G.p.set(-20,0,110);P.G.yaw=0;P.siecT();for(let i=0;i<2400&&P.FI.n&&P.FI.n.st==='rzut';i++){P.G.v.set(1,0,0);P.step(1/60)}for(let i=0;i<30;i++){P.step(1/60);const q=P.FI.n.p[P.FI.n.p.length-1];P.G.p.set(q.x,0,q.z-3.8);P.G.v.set(0,0,0);P.G.yaw=0}P.siecT();P.key.p=1;go(6);P.key.p=0;if(P.FI.m!=='n')throw new Error('siec nie wybierana')");
+await zb('lina kotwicy',`P.reset();P.G.on=true;P.G.p.set(-20,0,110);P.G.yaw=0;P.step(1/60);P.kotU();for(let i=0;i<2400;i++)P.step(1/60);P.kotU();go(14)`);await zb('sieć',"P.reset();P.G.on=true;P.G.p.set(-20,0,110);P.G.yaw=0;P.siecT();for(let i=0;i<2400&&P.FI.n&&P.FI.n.st==='rzut';i++){P.G.v.set(1,0,0);P.step(1/60)}for(let i=0;i<30;i++){P.step(1/60);const q=P.FI.n.p[P.FI.n.p.length-1];P.G.p.set(q.x,0,q.z-3.8);P.G.v.set(0,0,0);P.G.yaw=0}P.siecT();P.key.p=1;go(6);P.key.p=0;if(P.FI.m!=='n')throw new Error('siec nie wybierana')");
 await b.close();
