@@ -1,0 +1,20 @@
+import { chromium } from 'playwright'; import fs from 'fs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 960, height: 560 } }); p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall/.test(m.text()) && console.log(m.text().slice(0, 900))); p.on('pageerror', e => { console.log('ERR', e.message, e.stack?.slice(0, 300)); setTimeout(() => process.exit(1), 300); });
+await p.addInitScript(() => { try { localStorage.pychowka_dno = '{"seed":3333}' } catch { } });
+await p.route('**/three.module.min.js', r => r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync('node_modules/three/build/three.module.min.js') })); await p.route('**/fonts.googleapis.com/**', r => r.abort());
+await p.route('http://t.local/**', r => { const u = new URL(r.request().url()).pathname; r.fulfill(u === '/' ? { contentType: 'text/html', body: fs.readFileSync('index.html') } : { contentType: u.endsWith('.mp3') ? 'audio/mpeg' : u.endsWith('.js') ? 'text/javascript' : u.endsWith('webp') ? 'image/webp' : 'application/json', body: fs.readFileSync('.' + u) }); });
+await p.goto('http://t.local/'); await p.waitForFunction(() => window.__pych, null, { timeout: 120000 }); await p.evaluate(()=>{window.LG={};const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){const d=this.buffer?.duration?.toFixed(2);LG[d]=(LG[d]||0)+1;return o.apply(this,a)}});await p.click('#go', { timeout: 60000 });
+
+
+
+const cam=(P,T)=>p.evaluate(([P,T])=>{const{cam,V}=__pych;if(!P){delete cam.updateMatrixWorld;cam.matrixAutoUpdate=true;return}__pych.armM.forEach(o=>o.scale.set(1e-4,1e-4,1e-4));cam.updateMatrixWorld=function(){this.matrixAutoUpdate=false;const b=__pych.G,L=(x,y,z)=>{const c=Math.cos(b.yaw),s=Math.sin(b.yaw);return V(b.p.x+x*c+z*s,y,b.p.z-x*s+z*c)};this.position.copy(L(...P));this.up.set(0,1,0);this.lookAt(L(...T));this.updateMatrix();this.matrixWorld.copy(this.matrix);this.matrixWorldInverse.copy(this.matrixWorld).invert()}},[P,T]);
+const run=(f,a)=>p.evaluate(f,a),shot=async f=>{await p.waitForTimeout(500);await p.screenshot({path:f,timeout:90000})};
+
+
+
+await p.mouse.click(300,300);await p.waitForTimeout(3500);
+const L=f=>run(f=>{const o=JSON.stringify(window.LG);window.LG={};return f+': '+o},f);await run(()=>{window.auto_=1;window.T=()=>{const P=__pych;P.step(1/60);P.draw(1/60);const n=P.zNext(),c=P.CEL.t;return JSON.stringify(n)+' CEL '+(c?[c.t,c.x|0,c.z|0].join():'-')+' | '+document.getElementById('goal').innerText.replace(/\n/g,' / ')}});
+for(let q=0;q<5;q++){console.log('#'+(15+q),await run(q=>{const P=__pych;P.startQuest(P.RQ0+q);const R=P.RQ[q],o=[T()];if(R.id){const m=P.mRyba(R.id);if(m){P.G.p.set(m.x,0,m.z);P.G.v.set(0,0,0);o.push('glebokosc '+P.depth(m.x,m.z).toFixed(1)+' szansa '+m.v.toFixed(2));o.push(T())}}P.fiStart(R.m||'w');o.push(T());return o.join('\n   ')},q))}
+// łowienie automatem: leszcz
+console.log('lowi',await run(()=>{const P=__pych,F=P.FI,K=(c,d)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c}));const out=[];for(const q of [0,1,2]){P.startQuest(P.RQ0+q);const R=P.RQ[q],m=P.mRyba(R.id);P.G.p.set(m.x,0,m.z);P.G.v.set(0,0,0);P.step(1/60);P.fiStart('w');const k=P.rqPr(R.id);for(let i=0;i<8;i++){const n=P.zNext();if(n&&/przynętę/.test(n[0])){K('KeyQ',1);K('KeyQ',0)}}let t=0,z=0,zl={};while(t<1500&&P.G.on){t+=1/30;const st=F.st,n=P.zNext();if(st==='gotowy'){if(n&&/płyciej/.test(n[0]))F.gr-=.1;else if(n&&/głębiej/.test(n[0]))F.gr+=.1;else if(z<=0){K('Space',1);z=.7}}if(z>0){z-=1/30;if(z<=0)K('Space',0)}if(st==='branie'&&F.ry.t>F.ry.ok[0]+.15){P.zatnij()}if(st==='hol'){const c=F.T<.72;K('Space',c)}if(st==='ryba'){zl[F.ry.id]=(zl[F.ry.id]||0)+1;P.rybaDo(1)}if(st==='splyw'&&F.pr===5)K('Space',Math.sin(t*3)>0);P.step(1/30)}K('Space',0);out.push(R.n+': '+(P.G.on?'NIE':'OK')+' '+(t|0)+'s zlapane '+JSON.stringify(zl)+' st '+F.st)}return out.join(' | ')}));await b.close();
