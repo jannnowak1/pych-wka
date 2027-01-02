@@ -20,7 +20,7 @@ g=R('reg'); t('osady tylko w regatach','wolne false' in g and 'zlecenie false' i
 h=[l for l in R('katy').splitlines() if l.startswith('kat ')]; bad=[l for l in h if 'ZLE' in l]; t('nadgarstki i przedramiona w granicach',bool(h) and not bad,f'{len(h)-len(bad)}/{len(h)} '+' | '.join(bad)[:900])
 q=R('kot'); pr=re.findall(r'st\., w 20 s ruszyla ([\d.]+)',q); ka=re.findall(r'pod prad (\d+) st',q)
 t('kotwica trzyma, dziób pod prąd, da się wyciągnąć',len(pr)==4 and max(map(float,pr))<2.5 and max(map(int,ka))<25 and 'NaN true' not in q,[pr,ka])
-t('start na cumie i podpowiedzi','Wsiądź do łodzi: E' in q and q.count('wsiadl true')==5); t('nic nie stoi w punkcie (0,0)','(0,0): 0' in q)
+g_=re.search(r'PIORO pych (\d+).*ruma (\d+)',q); t('pióro: pych wzdłuż burty, na ruma w poprzek',bool(g_) and int(g_[1])<15 and int(g_[2])>75,g_ and g_.groups()); t('start na cumie i podpowiedzi','Wsiądź do łodzi: E' in q and q.count('wsiadl true')==5); t('nic nie stoi w punkcie (0,0)','(0,0): 0' in q)
 q=R('telk'); t('telefon: wejście, cuma, kotwica dotykiem',all(a in q for a in ('START LA 1 KT c','PO WEJSCIU LA 0 KT c','PO ODCUMOWANIU LA 0 KT  ','KOTWICA LA 0 KT k','Wybierasz')))
 e=[(n,l[:140]) for n in ('bot','zag','mq','lew','sie','tel','perf','kam','reg','ch','katy','kot','telk') for l in R(n).splitlines() if re.search(r'^ERR |TypeError|ReferenceError|NaN(?! false)|THREE\.',l)]; t('brak błędów w konsoli',not e,e[:4])
 print('RAZEM BŁĘDÓW:',zle)
