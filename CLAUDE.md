@@ -212,3 +212,6 @@ C: kula tonie 0,55 m/s, nurt ją znosi (`netaZnos()`), zapach ciągnie się z pr
 
 ## Podłoże i woda z bliska
 `python teren_art/teren.py` maluje `dane/teren.webp` (RGB trawa z liśćmi, A piasek). `ziemiaKadr()` rysuje tylko widoczne kawałki ziemi. W `nurt()` nie obracać układu według kierunku prądu: przy zmiennym kierunku robią się promieniste smugi.
+
+## Telefon na brzegu
+Po wyjściu z łodzi `brzegUI()` chowa przyciski łodzi i pokazuje gałkę (`GA`, lewy kciuk, płynna prędkość), „Biegnij” i duży przycisk akcji (`#ta`: do łodzi, łap konika, kop, weź skrzynkę). Prawy kciuk rozgląda się. Palce są rozróżniane po `pointerId`. Test prawdziwym dotykiem: `testy/kontrola/telb.mjs [pion]`.
