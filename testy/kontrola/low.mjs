@@ -23,6 +23,6 @@ for(const [m,k,id,T,gr] of [['p','b','ploc',500],['p','r','leszcz',500],['g','r'
 // obrazy
 await run(([x,z])=>{const P=__pych;P.reset();P.G.on=true;P.G.p.set(x,0,z);P.G.yaw=.3;P.step(1/60);P.skrzyn()},M.leszcz);await sh('a.png');await run(()=>{[...document.querySelectorAll('#skrzyn .me button')][1].click()});await sh('b.png');
 await run(()=>{const P=__pych;[...document.querySelectorAll('#skrzyn .pn button')][0].click();document.querySelector('#skrzyn .go').click();window.K=(c,d)=>dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c}));window.go=n=>{for(let i=0;i<n;i++){P.step(1/60);if(i%3==0)P.draw(3/60)}};go(40);K('Space',1);go(50);});await sh('c.png');
-await run(()=>{const P=__pych;K('Space',0);go(300);P.branie('leszcz');P.FI.ry.t=.1;go(8)});await sh('d.png');
+await run(()=>{const P=__pych;K('Space',0);go(300);P.branie('leszcz');P.FI.ry.odp=0;P.FI.ry.t=.1;go(8)});await sh('d.png');
 await run(()=>{const P=__pych;P.FI.ry.t=P.FI.ry.ok[0]+.2;P.zatnij();K('Space',1);go(40)});await sh('e.png');
 await run(()=>{const P=__pych;K('Space',0);P.metWyb('p','b');go(60);K('Space',1);go(30);K('Space',0);go(200);P.branie('ploc');P.FI.ry.t=.2;go(3)});await sh('f.png');await b.close();

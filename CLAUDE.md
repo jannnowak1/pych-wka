@@ -227,3 +227,16 @@ Jan: przy pychu pióro stoi **wzdłuż burty**, dopiero na ruma **w poprzek**. P
 
 ## Łowienie: metody i skrzynka
 `lowienie.js`. Metody `MET` (`FI.met`): `p` przepływanka z gęsim piórem, `g` gruntówka z ciężarkiem i dzwonkiem, `z` żywiec, `w` błystka, `s` sum na kwok. Przynęty `PNE`, upodobania ryb w `RY[..].pr`. Menu z obrazkami: `skrzyn()` (L, w trakcie Q), rysunki SVG własne w `PNR`. Rzut: `rzutMoc()`, `rzutPusc()`. Branie: najpierw skubnięcia (`q.sk`, czas ujemny), potem wzięcie. Hol: `holW()` liczy napięcie w kg (żyłka jako sprężyna, szpula z hamulcem `FI.ham`, masa i siła ryby), stany `FI.stan`: ucieczka, na ciebie, muruje, trzepie, skok, opor, odpoczynek. Testy: `low.mjs` (automat na 6 zestawach), `lowt.mjs [pion]` (telefon).
+
+## Łowienie z brzegu
+`zbrzegu.js`: ten sam silnik co w łodzi. `nbW()` na czas obliczeń podstawia człowieka za łódź (`G.p`, `G.yaw`, `fw`, `rt`), `nadWoda()` szuka wody w zasięgu 8 m. Bez kwoka i drygi. Test: `brz.mjs`.
+
+## Tor dłoni
+W pychu dłoń idzie od ciała (`CIA.vt`): z wysokości oczu do biodra, najwyżej ok. 70 cm przed człowiekiem, a pióro wynika z długości drąga i głębokości. Na wędce prawa dłoń trzyma nad kołowrotkiem, lewa przy korbce. Po konika człowiek się schyla. Kadry ruchu: `film.sh` (w katalogu roboczym).
+
+## Grafika z Blendera
+Jak w dużych grach: gęsty model, render w Cycles, w grze prosta siatka z fakturą i mapą normalnych.
+- Gałązki i świerk: `python drzewa_art/galazki.py`, potem `python drzewa_art/zloz.py` (składa atlas i korę). Telefon: `dane/tel_drzewa*.webp` bez map normalnych.
+- Dachówka, eternit, tynk: `python wies_art/dachy.py`.
+- Światło nieba na wsi (`aoMap`, drugi układ UV): `wies_art/eksport.py`, `node eksport.mjs`, `wies_art/swiatlo.py`. **Powtórzyć po każdej zmianie w domach, płotach i drogach**, inaczej gra je pominie (komunikat w konsoli).
+- Cudze zasoby tylko CC0/MIT/BSD i wpis w `ZASOBY.md`.

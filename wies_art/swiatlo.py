@@ -26,11 +26,13 @@ z2=lambda P:np.stack([P[...,0],-P[...,2],P[...,1]],-1)
 def siatka(na,P,F,al):
     m=bpy.data.meshes.new(na); m.vertices.add(len(P)); m.vertices.foreach_set('co',P.astype('f').ravel()); m.loops.add(F.size); m.loops.foreach_set('vertex_index',F.astype('i').ravel()); m.polygons.add(len(F)); m.polygons.foreach_set('loop_start',np.arange(0,F.size,F.shape[1],dtype='i')); m.update(calc_edges=True); b=bpy.data.objects.new(na,m); s.collection.objects.link(b); mt=bpy.data.materials.new(na); mt.use_nodes=True; p=mt.node_tree.nodes['Principled BSDF']; p.inputs['Base Color'].default_value=(*al,1); p.inputs['Roughness'].default_value=1; p.inputs['Specular IOR Level'].default_value=0; m.materials.append(mt); return b,m,mt
 ids=np.arange(n*4).reshape(-1,4); O,me,mt=siatka('wies',z2(c).reshape(-1,3),ids,(.55,.52,.48)); l=me.uv_layers.new(name='L'); l.data.foreach_set('uv',np.stack([uv[...,0],1-uv[...,1]],-1).astype('f').reshape(-1,2)[ids.ravel()].ravel())
-T=np.frombuffer(base64.b64decode(d['T']),'f4'); xs=np.arange(-375,-139.9,2.5); zs=np.arange(-205,380.1,2.5); T=T.reshape(len(zs),len(xs)); gx,gz=np.meshgrid(xs,zs); P=np.stack([gx,-gz,T-.03],-1).reshape(-1,3); nx=len(xs); i=np.arange(len(P)).reshape(len(zs),nx); F=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4); siatka('ziemia',P,F,(.16,.18,.08))
+T=np.frombuffer(base64.b64decode(d['T']),'f4'); xs=np.arange(-375,-139.9,2.5); zs=np.arange(-205,380.1,2.5); T=T.reshape(len(zs),len(xs)); gx,gz=np.meshgrid(xs,zs); P=np.stack([gx,-gz,T-.35],-1).reshape(-1,3); nx=len(xs); i=np.arange(len(P)).reshape(len(zs),nx); F=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4); siatka('ziemia',P,F,(.16,.18,.08))
 im=bpy.data.images.new('L',W,W,float_buffer=True,alpha=False); im.colorspace_settings.name='Non-Color'; nt=mt.node_tree; t=nt.nodes.new('ShaderNodeTexImage'); t.image=im; nt.nodes.active=t; bpy.context.view_layer.objects.active=O; O.select_set(True)
 b=s.render.bake; b.use_pass_direct=True; b.use_pass_indirect=True; b.use_pass_color=False; b.margin=2; bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=2)
 A=np.array(im.pixels[:],'f4').reshape(W,W,-1)[::-1,:,:3]; G=A.mean(-1); print('światło',np.percentile(G[G>0],[2,25,50,75,98]).round(2)); np.save('/tmp/swiatlo.npy',G); ny=nr[:,1]; EX=(1+ny)/2+.17*(1-ny)/2  # tyle dostaje ścianka na otwartym polu
+DR=np.concatenate([np.full(len(q),k=='asfalt') for k,q in M])
 for i in range(n): y,x=Y[i],X[i]; G[max(0,y-1):y+th[i]+1,max(0,x-1):x+tw[i]+1]/=EX[i]
+for i in np.where(DR)[0]: y,x=Y[i],X[i]; G[max(0,y-1):y+th[i]+1,max(0,x-1):x+tw[i]+1]=1
 K=Image.fromarray((np.clip(G,0,1)*255).astype('uint8'))
 # odszumianie tylko wewnątrz ścianek większych niż kilka pikseli
 B=np.asarray(K.filter(ImageFilter.MedianFilter(3))).astype(float); R=np.asarray(K).astype(float)
