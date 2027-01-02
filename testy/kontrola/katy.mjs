@@ -21,10 +21,12 @@ await zb('pych lewa',pl+"P.G.side=-1;go(6,t=>{P.key.p=(t%3)<2.4?1:0});P.key.p=0"
 await zb('ruma',"P.reset();P.G.on=true;P.G.p.set(-50,0,20);go(6,t=>{P.key.p=(t%2.4)<1.5?1:0});P.key.p=0");
 await zb('zaparcie',pl+"go(5,t=>{P.key.l=(t%2)<1.2?1:0});P.key.l=0");
 await zb('wędka',pl+"P.fiStart('w');go(1);K('Space',1);go(.7);K('Space',0);go(5)");
-await zb('hol',pl+"P.fiStart('w');go(.5);P.branie('leszcz');P.FI.ry.t=.9;P.zatnij&&P.zatnij();go(5,t=>K('Space',(t%2)<1.2))");
+await zb('hol',pl+"P.fiStart('w');go(.5);P.branie('leszcz');P.FI.ry.t=P.FI.ry.ok[0]+.15;P.zatnij&&P.zatnij();go(5,t=>K('Space',(t%2)<1.2))");
+await zb('podbierak',pl+"P.fiStart('w');go(.5);P.branie('szczupak');P.FI.ry.kg=3;P.FI.ry.t=P.FI.ry.ok[0]+.15;P.zatnij();P.FI.sta=.1;P.FI.r=1.6;go(.6,()=>{P.FI.sta=.1;K('Space',0)});P.podbierz();go(1.45)");
+await zb('nęta',pl+"P.fiStart('w');go(1);P.neta();go(1.5)");
 await zb('kwok',"P.reset();P.G.on=true;P.G.p.set(-46,0,26);P.fiStart('s');go(1);go(4,t=>K('Space',(t%.8)<.3));K('Space',0)");
 await zb('silnik',"P.startQuest(0);go(6)");
 await zb('żagiel',"P.startQuest(6);go(8)");
 await zb('wylewka',pl+"P.SA.water=.06;P.wylej();go(6)");
-await zb('sieć',"P.startQuest(14);P.siecT();for(let i=0;i<1200&&P.FI.n&&P.FI.n.st==='rzut';i++){P.G.v.set(1,0,0);P.step(1/60)}const e=P.FI.n.p[P.FI.n.p.length-1];P.G.p.set(e.x,0,e.z-3.6);P.siecT();P.key.p=1;go(6);P.key.p=0");
+await zb('sieć',"P.reset();P.G.on=true;P.G.p.set(-20,0,110);P.G.yaw=0;P.siecT();for(let i=0;i<2400&&P.FI.n&&P.FI.n.st==='rzut';i++){P.G.v.set(1,0,0);P.step(1/60)}for(let i=0;i<30;i++){P.step(1/60);const q=P.FI.n.p[P.FI.n.p.length-1];P.G.p.set(q.x,0,q.z-3.8);P.G.v.set(0,0,0);P.G.yaw=0}P.siecT();P.key.p=1;go(6);P.key.p=0;if(P.FI.m!=='n')throw new Error('siec nie wybierana')");
 await b.close();
