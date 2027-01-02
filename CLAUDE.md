@@ -188,3 +188,27 @@ Lista `RQ`, złowione w `FI.zlo`.
 
 ## Wiosło
 Jesion (shader w `mo`), nigdy żółta sosna.
+
+## Kontrola przed wysłaniem
+`testy/kontrola/kontrola.sh` puszcza wszystkie testy i wypisuje OK albo BŁĄD: bot na 6 układach dna, zlecenia, telefon, liczba trójkątów, osady, konsola oraz `katy.mjs`, który mierzy nadgarstki i przedramiona w 13 scenach (nadgarstek do 38/30 st., skręt do 95). Ścieżki w skrypcie są z katalogu roboczego, w innym miejscu trzeba je poprawić. Nic nie wysyłać, gdy jest BŁĄD.
+
+## Łokieć i dłonie
+`lokiec()` zgina rękę (zasięg do ok. 0,86-0,93 długości), uniesiony łokieć idzie w bok. `osDo()` ustawia oś chwytu prostopadle do przedramienia (korbka, lina, podbierak). Na ruma górna dłoń zostaje przed twarzą, nigdy za głową.
+
+## Auta
+`python auta_art/auta.py` robi nadwozia z przekrojów i faktury (`dane/auta.*`), bez znaków firmowych. Stoją pochylone zgodnie z terenem.
+
+## Działki
+`plac()` wyrównuje teren pod każdym domem z `DS` i dookoła. Nowy dom sam dostaje równy plac; domki i kapliczkę dopisać w `PLC`.
+
+## Liny i dryga w łodzi
+`lina()` to skręcana lina jako rura, `zwis()` daje zwis, `krag()` zwój, `cumy()` wiąże łodzie w zatoce. `kopa` to dryga składana w harmonijkę: pławy po jednej stronie, ciężarki po drugiej. Sieć wchodzi od wody, przechodzi przez dłonie i schodzi do łodzi, obok silnika.
+
+## Szkwały
+`szkw()` liczy ten sam szum co shader wody, więc ciemna łata i podmuch przychodzą razem. `naWiatr()` pcha łódź bez żagla (dryf ok. 3% prędkości wiatru); kto pracuje wiosłem, trzyma łódź.
+
+## Nęta i podbierak
+C: kula tonie 0,55 m/s, nurt ją znosi (`netaZnos()`), zapach ciągnie się z prądem (`netaW()`), więcej niż 4 kule szkodzą. Ryba powyżej 0,9 kg wymaga podbieraka (`podbierz()`), zbyt silna odjeżdża.
+
+## Podłoże i woda z bliska
+`python teren_art/teren.py` maluje `dane/teren.webp` (RGB trawa z liśćmi, A piasek). `ziemiaKadr()` rysuje tylko widoczne kawałki ziemi. W `nurt()` nie obracać układu według kierunku prądu: przy zmiennym kierunku robią się promieniste smugi.
